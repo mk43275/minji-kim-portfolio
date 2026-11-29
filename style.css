@@ -114,3 +114,22 @@ footer a:hover { color: var(--accent); }
   .row { grid-template-columns: 36px 1fr; }
   .item { grid-template-columns: 1fr; gap: .2rem; }
 }
+
+/* Blog posts (/writing/<slug>/) */
+.post { max-width: 760px; margin-top: 2.5rem; }
+.post > p, .post > ul, .post > ol { margin-bottom: 1.1rem; }
+.post h2 { font-size: 1.45rem; font-weight: 700; margin: 2.8rem 0 .9rem; }
+.post ul, .post ol { padding-left: 1.3rem; }
+.post li { margin-bottom: .45rem; }
+.post a { color: var(--accent); }
+.post a:hover { text-decoration: underline; }
+.post code { font-size: .92em; background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 0 .3em; }
+.post .note { color: var(--soft); font-size: .92rem; }
+.post .tbl { overflow-x: auto; margin: 1.2rem 0 1.4rem; }
+.post table { width: 100%; border-collapse: collapse; font-size: .95rem; background: var(--card); }
+.post th, .post td { text-align: left; padding: .55rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.post th { font-weight: 700; border-bottom: 2px solid var(--text); }
+.post tr.hl td { background: #f4e2d6; font-weight: 700; }
+.post figure { margin: 1.8rem 0; }
+.post figure img { width: 100%; max-width: 560px; display: block; border: 1px solid var(--line); background: #fff; }
+.post figcaption { color: var(--soft); font-size: .88rem; margin-top: .5rem; }

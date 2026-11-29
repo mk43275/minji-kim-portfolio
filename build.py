@@ -78,10 +78,18 @@ PROJECT_FILTERS = ["Governance", "Security", "ML", "Data", "Publication"]
 # Writing: kind must be one of WRITING_KINDS. wip=True shows "In the works" and isn't clickable.
 WRITING_KINDS = ["Published Technical Paper", "Blog", "Research/Policy Paper"]
 WRITING = [
-    {"title": "Predicting Weekly Walmart Sales", "kind": "Blog", "date": "", "note": "DL/ML project", "wip": True},
+    {"title": "Can Pretrained AI Forecast Walmart Demand?", "kind": "Blog", "date": "2026", "note": "DL/ML project", "url": "/writing/walmart-demand/"},
     {"title": "Governing Cross-Border Federated AI for Anti-Money Laundering", "kind": "Research/Policy Paper", "date": "", "note": "Brumley Fellowship", "wip": True},
     {"title": "ReVision: A Dataset and Baseline VLM for Privacy-Preserving Task-Oriented Visual Instruction Rewriting",
      "kind": "Published Technical Paper", "date": "2025", "note": "IJCNLP–AACL 2025", "url": "https://arxiv.org/abs/2502.14780"},
+]
+
+# Posts hosted on this site: body is an HTML fragment in posts/, page is built at /writing/<slug>/.
+POSTS = [
+    {"slug": "walmart-demand", "title": "Can Pretrained AI Forecast Walmart Demand?", "date": "November 2026",
+     "eyebrow": "Blog · MIS 382N Advanced DL/ML · UT Austin",
+     "desc": "Zero-shot foundation models vs. LightGBM and DeepAR on Walmart's M5 data, and what the difference is worth in safety stock.",
+     "file": "posts/walmart-demand.html"},
 ]
 
 # Experience: first 4 appear on the home page.
@@ -190,7 +198,7 @@ def writing_list(ws):
     out = []
     for w in ws:
         date = '<span class="wip">In the works</span>' if w.get("wip") else e(w["date"])
-        arrow = " ↗" if w.get("url") else ""
+        arrow = " ↗" if w.get("url", "").startswith("http") else ""
         inner = (f'<span class="dt">{date}</span><span><span class="it">{e(w["title"])}{arrow}</span><br>'
                  f'<span class="tag">{e(w["kind"])}</span></span><span class="rt">{e(w["note"])}</span>')
         if w.get("url"):
@@ -253,6 +261,15 @@ def build():
 {filters(WRITING_KINDS)}
 {writing_list(WRITING)}
 {filter_script("kind")}""", "Papers and posts by Minji Kim.")
+
+    for post in POSTS:
+        body = (ROOT / post["file"]).read_text(encoding="utf-8")
+        pages[f"writing/{post['slug']}/index.html"] = page(post["title"], "writing", f"""
+<a class="back" href="/writing/">← All writing</a>
+<p class="eyebrow">{e(post["eyebrow"])}</p><h1>{e(post["title"])}</h1><p class="lede">{e(post["date"])}</p>
+<article class="post">
+{body}
+</article>""", post["desc"])
 
     courses = "".join(f'<div class="box"><div class="v">{e(c)}</div></div>' for c in COURSES)
     certs = "".join(f'<div class="box"><div class="k">Certification</div><div class="v">{e(n)}</div><div class="s">{e(i)}</div></div>' for n, i in CERTS)
