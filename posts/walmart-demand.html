@@ -1,0 +1,114 @@
+<p>Pretrained AI models, used straight out of the box, forecast Walmart product demand 13% better than a simple 4-week average. The catch: they forecast only about 70% of the units that actually sell, so as-is they need $91,511 more safety stock than the baseline. Scaling their forecasts so totals match demand flips that to $27,305 less. Our own routing gate, which sends each product group to a different model, matched that fix but did not beat it.</p>
+
+<h2>Why we asked</h2>
+<p>In 2020, Kaggle's M5 competition asked teams to forecast daily Walmart sales 28 days ahead. The winners used LightGBM, a tree-based model, fed with carefully built features: past sales, rolling averages, prices, holidays.</p>
+<p>Since then, "foundation models" for time series have arrived. Amazon's Chronos-2 and Google's TimesFM-3 are trained once on huge collections of time series, then forecast new data with no training at all. We wanted to know three things:</p>
+<ol>
+  <li>Can these zero-shot models match models trained on Walmart's own data?</li>
+  <li>Can post-processing (calibration, ensembles and a routing gate of our own) fix what they get wrong?</li>
+  <li>What is the difference worth in safety-stock dollars?</li>
+</ol>
+
+<h2>The data: most products sell nothing on most days</h2>
+<p>We used the <a href="https://www.kaggle.com/competitions/m5-forecasting-accuracy">M5 dataset</a> for Walmart's four California stores: 12,196 product-store series of daily unit sales from January 2011 to May 2016, plus weekly prices, holidays, events and SNAP (food assistance) days. We removed the days before each product first went on sale, since those zeros aren't real demand. That dropped 22% of rows.</p>
+<p>The median product sells nothing on 60% of days. To see how models handle that, we split products into thirds by how fast they sold before our test periods:</p>
+<div class="tbl"><table>
+  <tr><th>Sales speed</th><th>Avg units per day</th><th>Days with zero sales</th></tr>
+  <tr><td>Slow</td><td>0.23</td><td>82%</td></tr>
+  <tr><td>Medium</td><td>0.69</td><td>60%</td></tr>
+  <tr><td>Fast</td><td>2.09</td><td>32%</td></tr>
+</table></div>
+
+<h2>How we set it up</h2>
+<p>Every model forecasts 28 days ahead, the same horizon as M5, and only sees sales from before each window starts. Four backtest windows and two validation months are for learning and tuning; the test window (Apr 25 to May 22, 2016) is used only for final scores. We measure average error per product per day (MAE), a version weighted by dollar sales, and bias (whether forecasts run high or low), then turn forecasts into safety-stock dollars.</p>
+
+<h2>The models</h2>
+<div class="tbl"><table>
+  <tr><th>Model</th><th>How it works</th><th>Trained on our data?</th></tr>
+  <tr><td>Seasonal naive</td><td>"Last week" repeats the same weekday last week; "4-week average" averages each weekday over the past 4 weeks</td><td>No training</td></tr>
+  <tr><td>LightGBM</td><td>Gradient-boosted trees with sales, price and holiday features, the M5 winners' approach; run with and without prices and holidays</td><td>Yes</td></tr>
+  <tr><td>DeepAR</td><td>LSTM neural network reading 84 days of sales history</td><td>Yes</td></tr>
+  <tr><td>Chronos-2 (Amazon)</td><td>Pretrained transformer encoder; group attention lets it learn from related products. Run zero-shot, few-shot and fine-tuned</td><td>No (fine-tuned version: yes)</td></tr>
+  <tr><td>TimesFM-3 (Google)</td><td>Pretrained decoder-only transformer that predicts the next chunk of sales, like next-word prediction; run zero-shot</td><td>No</td></tr>
+</table></div>
+<p>We also ran both foundation models with prices and holidays as extra inputs. They gained only about 0.2%, and a review found that one price feature peeked slightly at future prices, so we report the clean zero-shot runs. LightGBM computes its price feature from past prices only, so both of its runs count.</p>
+
+<h2>Results: zero-shot AI wins, with no training</h2>
+<p>TimesFM-3 had the lowest error of any single model on the test window, 13% better than the 4-week average, without ever seeing Walmart data in training.</p>
+<div class="tbl"><table>
+  <tr><th>Model</th><th>MAE (units per product-day)</th><th>Sales-weighted MAE</th><th>vs 4-week average</th><th>Bias (units/day)</th></tr>
+  <tr><td>TimesFM-3</td><td>1.016</td><td>2.104</td><td>+13%</td><td>−0.41</td></tr>
+  <tr><td>Chronos-2, fine-tuned</td><td>1.021</td><td>2.127</td><td>+13%</td><td>−0.51</td></tr>
+  <tr><td>Chronos-2</td><td>1.026</td><td>2.157</td><td>+12%</td><td>−0.47</td></tr>
+  <tr><td>DeepAR</td><td>1.084</td><td>2.368</td><td>+8%</td><td>−0.59</td></tr>
+  <tr><td>LightGBM + prices/holidays</td><td>1.104</td><td>2.261</td><td>+6%</td><td>−0.10</td></tr>
+  <tr><td>LightGBM, sales only</td><td>1.114</td><td>2.372</td><td>+5%</td><td>−0.12</td></tr>
+  <tr><td>4-week average</td><td>1.172</td><td>2.419</td><td>0%</td><td>−0.05</td></tr>
+  <tr><td>Last week</td><td>1.335</td><td>2.725</td><td>−14%</td><td>−0.07</td></tr>
+</table></div>
+<p class="note">Scored on the same 12,190 products for every model. Few-shot Chronos-2 came in at 1.036, slightly worse than zero-shot.</p>
+<figure><img src="/photo/posts/walmart-test-error.png" alt="Bar chart of test-window error for every model, lowest for TimesFM-3 and highest for the last-week baseline" loading="lazy"><figcaption>Test-window error for every model and post-processed version we scored. The Chronos-2 and TimesFM-3 "covariates" bars carry the price-feature leak and are left out of our headline.</figcaption></figure>
+<p>Broken down by sales speed, the picture gets more interesting:</p>
+<div class="tbl"><table>
+  <tr><th>Improvement over 4-week average</th><th>Fast sellers</th><th>Medium sellers</th><th>Slow sellers</th></tr>
+  <tr><td>TimesFM-3</td><td>+11.5%</td><td>+11.9%</td><td>+25.1%</td></tr>
+  <tr><td>Chronos-2</td><td>+10.4%</td><td>+11.0%</td><td>+25.2%</td></tr>
+  <tr><td>DeepAR</td><td>+3.6%</td><td>+9.4%</td><td>+23.4%</td></tr>
+  <tr><td>LightGBM + prices/holidays</td><td>+6.6%</td><td>+5.8%</td><td>+1.9%</td></tr>
+  <tr><td>TimesFM-3 + totals fix</td><td>+9.1%</td><td>+5.7%</td><td>+1.7%</td></tr>
+</table></div>
+<p>The biggest gains look like they come on slow sellers, but that's partly an illusion. The models' point forecast is the median, and when a product sells nothing on 82% of days, the median is zero. Forecasting zero scores well on MAE, yet it misses every day the product does sell. The two models that forecast real volume, LightGBM and TimesFM-3 with the totals fix, beat the baseline by only about 2% on slow sellers. Fast sellers are where the money is: their errors are about six times larger, and that's where DeepAR falls furthest behind.</p>
+
+<h2>Post-processing: fixing totals costs some daily accuracy</h2>
+<p>We tried three fixes on top of the raw forecasts. Each learns only from windows before the one it's applied to, so nothing is tuned on the test period.</p>
+<div class="tbl"><table>
+  <tr><th>Fix</th><th>What it does</th><th>Test MAE</th><th>Result</th></tr>
+  <tr><td>Ensemble</td><td>Weighted average of the models; weights chosen on earlier windows</td><td>1.017</td><td>Picked 0.6 TimesFM-3 / 0.4 Chronos-2 and gave DeepAR and LightGBM zero weight. No better than TimesFM-3 alone: the models make similar mistakes</td></tr>
+  <tr><td><code>calmae</code></td><td>Per product group, picks the forecast percentile and zero cutoff with the lowest error</td><td>1.014</td><td>Almost no change: the median was already the best choice</td></tr>
+  <tr><td><code>calbias</code> (totals fix)</td><td>Per product group, scales forecasts so total units match actual sales</td><td>1.086</td><td>Total units forecast rose from 73% to 97% of actual sales, at about 7% more daily error</td></tr>
+</table></div>
+<p>The totals fix is the interesting one. It trades a little day-to-day accuracy for forecasts that add up to the right volume, which is what an inventory planner actually needs. It scales the model's average forecast rather than its median, since zero times anything is still zero.</p>
+
+<h2>Our own idea: a routing gate</h2>
+<p>No single model is best at everything. The pretrained models have the lowest error on fast sellers but forecast zero for most slow sellers, while the totals fix and LightGBM plan for real volume. So we built a gate that splits products into 9 groups (3 categories × 3 sales speeds) and sends each group to one expert model.</p>
+<p>The gate picks each expert on the two validation months only, never the test month. Picking by error alone would send slow sellers straight back to the models that forecast zero, so the gate uses error and volume together: among the models whose forecast lands within 90–110% of real units, it takes the one with the lowest error. Ten models competed, including raw TimesFM-3, raw Chronos-2 and both LightGBM runs. We built three versions, which differ in how many groups must pass the volume rule:</p>
+<div class="tbl"><table>
+  <tr><th>Version</th><th>Groups that must pass the volume rule</th><th>Test MAE</th><th>Forecast ÷ actual units</th><th>Safety stock</th></tr>
+  <tr><td>Gate, slow only</td><td>Slow sellers</td><td>1.049</td><td>0.77</td><td>$377,906</td></tr>
+  <tr><td>Gate, medium + slow</td><td>Medium and slow</td><td>1.070</td><td>0.86</td><td>$331,720</td></tr>
+  <tr><td>Gate, all groups</td><td>All 9</td><td>1.087</td><td>0.97</td><td>$294,002</td></tr>
+  <tr class="hl"><td>TimesFM-3 + totals fix</td><td>(not a gate)</td><td>1.086</td><td>0.97</td><td>$292,338</td></tr>
+</table></div>
+<p>The gate is a dial, not a free win. The version with the lowest error leaves medium sellers at half their real units, and that costs about $86,000 more in safety stock. The version that passes the volume rule everywhere lands within $1,664 (0.6%) of the plain totals fix. The experts it picked tell the same story: under the volume rule, the calbias versions of TimesFM-3 and Chronos-2 won every group, and raw TimesFM-3, raw Chronos-2 and both LightGBM runs never did. Scaling one strong model so its totals match demand already does what the gate was designed to do.</p>
+
+<h2>What it means for inventory: low error isn't enough</h2>
+<p>Every AI model forecast too little. TimesFM-3's forecasts ran about 0.4 units per product per day low, while the simple 4-week average was almost unbiased. A store that orders from a forecast that runs low ends up with empty shelves.</p>
+<p>To compare models fairly, each one's safety-stock buffer is sized so it covers 95% of weeks on the validation months, and only then do we compare dollars. Every model then covers about 86% of weeks in the test month:</p>
+<div class="tbl"><table>
+  <tr><th>Model</th><th>Safety stock</th><th>vs 4-week average</th></tr>
+  <tr class="hl"><td>TimesFM-3 + totals fix</td><td>$292,338</td><td>$27,305 less</td></tr>
+  <tr><td>Routing gate, all groups</td><td>$294,002</td><td>$25,640 less</td></tr>
+  <tr><td>Chronos-2 + totals fix</td><td>$298,567</td><td>$21,075 less</td></tr>
+  <tr><td>LightGBM + prices/holidays</td><td>$316,585</td><td>$3,058 less</td></tr>
+  <tr><td>4-week average</td><td>$319,643</td><td>(baseline)</td></tr>
+  <tr><td>TimesFM-3, as-is</td><td>$411,154</td><td>$91,511 more</td></tr>
+  <tr><td>Chronos-2, as-is</td><td>$437,175</td><td>$117,532 more</td></tr>
+  <tr><td>DeepAR</td><td>$464,915</td><td>$145,272 more</td></tr>
+</table></div>
+<p>The most accurate model, used as-is, is one of the most expensive to stock, because the buffer has to make up the demand its forecast leaves out. With the totals fix it becomes the cheapest: 8.5% less safety stock than the baseline at the same service level.</p>
+
+<h2>What we learned</h2>
+<ul>
+  <li><b>Zero-shot works.</b> With no training on Walmart data, TimesFM-3 and Chronos-2 beat every simple baseline by 12 to 13% and beat both DeepAR and LightGBM, models trained on this data. Fine-tuning Chronos-2 helped by only 0.5%.</li>
+  <li><b>The metric picks the winner.</b> Average absolute error rewards forecasting zero for slow sellers. M5 scored entries with a squared-error metric (WRMSSE), which rewards forecasting the average instead, and the winning LightGBM entries were built for that.</li>
+  <li><b>Inventory needs unbiased forecasts.</b> The models with the lowest error forecast the least volume. A simple totals fix turns the most accurate model into the cheapest to stock: $27,305 (8.5%) less safety stock than the baseline.</li>
+  <li><b>Simple beat clever.</b> Our routing gate tied the totals fix but did not beat it. One strong model, scaled so its totals match demand, already does the job.</li>
+</ul>
+<p><b>Limitations:</b> California only (4 of M5's 10 stores), one test window, and product-level scores rather than M5's official 12-level WRMSSE, so our numbers can't be compared to the Kaggle leaderboard.</p>
+<p><b>What we'd try next:</b> score with M5's squared-error metric to see whether the ranking changes, fix the price feature and re-run the foundation models with prices and holidays, and size safety stock with a real lead time and order cycle.</p>
+
+<h2>Team, code and tools</h2>
+<p>Group 8, MIS 382N Advanced Deep Learning and ML, UT Austin: Minji Kim (data prep, baselines, M5 research, routing gate), Elena Reyes (LightGBM), James Rainey (DeepAR), Prateek Bolandanda (TimesFM-3 full run), Max Volle (foundation models, scoring, post-processing).</p>
+<p>Code: <a href="https://github.com/vollemax-lgtm/walmart-demand-forecasting">github.com/vollemax-lgtm/walmart-demand-forecasting</a>. Pretrained models: <a href="https://huggingface.co/amazon/chronos-2">Chronos-2</a> and <a href="https://huggingface.co/google/timesfm-3.0-pytorch">TimesFM-3</a>, used as released. Data: <a href="https://www.kaggle.com/competitions/m5-forecasting-accuracy">M5 Forecasting, Kaggle</a>.</p>
+<p class="note">Code in our repository was written primarily with Claude (Anthropic) from specifications our team designed. Our contributions were the problem framing, the choice of models and experiments, the validation design, the business assumptions, debugging decisions, and all interpretation of results.</p>
+<p class="note">Sources: <a href="https://www.kaggle.com/competitions/m5-forecasting-accuracy">M5 Forecasting competition</a> · <a href="https://econpapers.repec.org/RePEc:eee:intfor:v:38:y:2022:i:4:p:1386-1399">In &amp; Jung (2022), the 1st-place M5 method</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9232271">M5 competition review</a></p>
