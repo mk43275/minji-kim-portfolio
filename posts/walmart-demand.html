@@ -8,6 +8,15 @@
   <li>Can post-processing (calibration, ensembles and a routing gate of our own) fix what they get wrong?</li>
   <li>What is the difference worth in safety-stock dollars?</li>
 </ol>
+<p>That makes this a different question from M5's. M5 asked who forecasts most accurately. We asked whether a better forecast actually saves money on inventory.</p>
+<div class="tbl"><table>
+  <tr><th></th><th>M5 competition (2020)</th><th>Our study</th></tr>
+  <tr><td>Scope</td><td>All 10 stores in 3 states, 30,490 product-store series</td><td>California's 4 stores, 12,196 product-store series</td></tr>
+  <tr><td>What it scored</td><td>Accuracy only: WRMSSE, a squared error across 12 levels of totals, weighted by dollar sales</td><td>Daily error (MAE), volume (forecast &divide; actual units) and safety-stock dollars</td></tr>
+  <tr><td>What that rewards</td><td>Forecasting the average, so slow sellers get a small positive forecast</td><td>MAE alone rewards the median, which is zero for slow sellers. Volume and dollars catch that</td></tr>
+  <tr><td>Models</td><td>Winners: LightGBM trained on the data</td><td>Zero-shot foundation models vs. LightGBM vs. DeepAR</td></tr>
+</table></div>
+<p class="note">Our test month (Apr 25 to May 22, 2016) is M5's public leaderboard window, but our scores aren't comparable to the leaderboard.</p>
 
 <h2>The data: most products sell nothing on most days</h2>
 <p>We used the <a href="https://www.kaggle.com/competitions/m5-forecasting-accuracy">M5 dataset</a> for Walmart's four California stores: 12,196 product-store series of daily unit sales from January 2011 to May 2016, plus weekly prices, holidays, events and SNAP (food assistance) days. We removed the days before each product first went on sale, since those zeros aren't real demand. That dropped 22% of rows.</p>
@@ -46,7 +55,7 @@
   <tr><td>4-week average</td><td>1.172</td><td>2.419</td><td>0%</td><td>−0.05</td></tr>
   <tr><td>Last week</td><td>1.335</td><td>2.725</td><td>−14%</td><td>−0.07</td></tr>
 </table></div>
-<p class="note">Scored on the same 12,190 products for every model. Few-shot Chronos-2 came in at 1.036, slightly worse than zero-shot.</p>
+<p class="note">Scored on the same 12,190 products for every model. Few-shot Chronos-2 came in at 1.036, slightly worse than zero-shot. Fine-tuned Chronos-2 had the best-calibrated forecast ranges of any model: its 80% range caught 79.8% of actual sales.</p>
 <figure><img src="/photo/posts/walmart-test-error.png" alt="Bar chart of test-window error for every model, lowest for TimesFM-3 and highest for the last-week baseline" loading="lazy"><figcaption>Test-window error for every model and post-processed version we scored. The Chronos-2 and TimesFM-3 "covariates" bars carry the price-feature leak and are left out of our headline.</figcaption></figure>
 <p>Broken down by sales speed, the picture gets more interesting:</p>
 <div class="tbl"><table>
@@ -70,7 +79,7 @@
 <p>The totals fix is the interesting one. It trades a little day-to-day accuracy for forecasts that add up to the right volume, which is what an inventory planner actually needs. It scales the model's average forecast rather than its median, since zero times anything is still zero.</p>
 
 <h2>Our own idea: a routing gate</h2>
-<p>No single model is best at everything. The pretrained models have the lowest error on fast sellers but forecast zero for most slow sellers, while the totals fix and LightGBM plan for real volume. So we built a gate that splits products into 9 groups (3 categories × 3 sales speeds) and sends each group to one expert model.</p>
+<p>No single model is best at everything. The pretrained models have the lowest error on fast sellers but forecast zero for most slow sellers, while the totals fix and LightGBM plan for real volume. So we built a gate, a simple mixture of experts: instead of averaging models like the ensemble, it picks one. It splits products into 9 groups (3 categories × 3 sales speeds) and sends each group to one expert model.</p>
 <p>The gate picks each expert on the two validation months only, never the test month. Picking by error alone would send slow sellers straight back to the models that forecast zero, so the gate uses error and volume together: among the models whose forecast lands within 90–110% of real units, it takes the one with the lowest error. Ten models competed, including raw TimesFM-3, raw Chronos-2 and both LightGBM runs. We built three versions, which differ in how many groups must pass the volume rule:</p>
 <div class="tbl"><table>
   <tr><th>Version</th><th>Groups that must pass the volume rule</th><th>Test MAE</th><th>Forecast ÷ actual units</th><th>Safety stock</th></tr>
@@ -79,7 +88,19 @@
   <tr><td>Gate, all groups</td><td>All 9</td><td>1.087</td><td>0.97</td><td>$294,002</td></tr>
   <tr class="hl"><td>TimesFM-3 + totals fix</td><td>(not a gate)</td><td>1.086</td><td>0.97</td><td>$292,338</td></tr>
 </table></div>
-<p>The gate is a dial, not a free win. The version with the lowest error leaves medium sellers at half their real units, and that costs about $86,000 more in safety stock. The version that passes the volume rule everywhere lands within $1,664 (0.6%) of the plain totals fix. The experts it picked tell the same story: under the volume rule, the calbias versions of TimesFM-3 and Chronos-2 won every group, and raw TimesFM-3, raw Chronos-2 and both LightGBM runs never did. Scaling one strong model so its totals match demand already does what the gate was designed to do.</p>
+<p>The gate is a dial, not a free win. The version with the lowest error leaves medium sellers at half their real units, and that costs about $86,000 more in safety stock. The version that passes the volume rule everywhere lands within $1,664 (0.6%) of the plain totals fix. The experts it picked tell the same story. With the volume rule on every group, it chose Chronos-2 with the totals fix in 6 groups and TimesFM-3 with the totals fix in the other 3. Raw TimesFM-3, raw Chronos-2, both LightGBM runs, DeepAR and the 4-week average never won a group. The ensemble was one of the ten candidates too: the slow-only version picked it for fast Foods and fast Hobbies, but it lost everywhere once the volume rule applied, because it forecasts too low. Scaling one strong model so its totals match demand already does what the gate was designed to do.</p>
+
+<h2>Why models behave differently</h2>
+<p>What a model aims for decides what it misses. Our error metric rewards the median, but inventory needs the average.</p>
+<div class="tbl"><table>
+  <tr><th>Model</th><th>What it aims for</th><th>Forecast &divide; actual units</th><th>What it means</th></tr>
+  <tr><td>TimesFM-3, Chronos-2</td><td>The median, which is zero for most slow sellers</td><td>0.73 / 0.69</td><td>Lowest error, and still best on fast sellers, but about 30% of demand goes unplanned</td></tr>
+  <tr><td>DeepAR</td><td>A range learned from 84 days of our sales</td><td>0.61</td><td>Forecasts the least volume of any model</td></tr>
+  <tr><td>LightGBM</td><td>The average (Tweedie loss, like the M5 winners)</td><td>0.93</td><td>Plans for real volume, at higher error on slow sellers</td></tr>
+  <tr><td>4-week average</td><td>The average of the same weekday over 4 weeks</td><td>0.97</td><td>Nearly unbiased: the bar to beat</td></tr>
+  <tr><td>TimesFM-3 + totals fix</td><td>Its average forecast, scaled so totals match demand</td><td>0.97</td><td>Cheapest safety stock: $292,338</td></tr>
+</table></div>
+<p>A simple example: a product sells 1 unit every 4 days. The median day is 0, so a median forecast plans for nothing. The average is 0.25 a day, which adds up to the right total over a month even though it misses a little on every zero day.</p>
 
 <h2>What it means for inventory: low error isn't enough</h2>
 <p>Every AI model forecast too little. TimesFM-3's forecasts ran about 0.4 units per product per day low, while the simple 4-week average was almost unbiased. A store that orders from a forecast that runs low ends up with empty shelves.</p>
@@ -105,7 +126,7 @@
   <li><b>Simple beat clever.</b> Our routing gate tied the totals fix but did not beat it. One strong model, scaled so its totals match demand, already does the job.</li>
 </ul>
 <p><b>Limitations:</b> California only (4 of M5's 10 stores), one test window, and product-level scores rather than M5's official 12-level WRMSSE, so our numbers can't be compared to the Kaggle leaderboard.</p>
-<p><b>What we'd try next:</b> score with M5's squared-error metric to see whether the ranking changes, fix the price feature and re-run the foundation models with prices and holidays, and size safety stock with a real lead time and order cycle.</p>
+<p><b>What we'd try next:</b> extend to all 10 stores and score with M5's official WRMSSE to see whether the ranking changes; forecast the average instead of the median for slow sellers; fix the price feature and re-run the foundation models with prices and holidays; and size safety stock with a real lead time and order cycle.</p>
 
 <h2>Team, code and tools</h2>
 <p>Group 8, MIS 382N Advanced Deep Learning and ML, UT Austin: Minji Kim (data prep, baselines, M5 research, routing gate), Elena Reyes (LightGBM), James Rainey (DeepAR), Prateek Bolandanda (TimesFM-3 full run), Max Volle (foundation models, scoring, post-processing).</p>
