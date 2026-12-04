@@ -43,7 +43,7 @@ PROJECTS = [
      "problem": "Banks can't share data across borders. Money launderers don't have that problem.",
      "did": ["Comparing AML data-sharing rules across 4+ jurisdictions", "Benchmarking local, central, and federated models", "Drafting a governance framework with the Cyber Risk Institute"],
      "why": "Federated learning keeps data local, but someone still has to be accountable.",
-     "links": []},
+     "links": [("Watch the live demo", "/projects/federated-aml/demo/")]},
     {"slug": "revision", "title": "ReVision", "year": "2025", "tags": ["Publication", "ML"],
      "desc": "Privacy-preserving visual instructions. Published at IJCNLP–AACL 2025.",
      "stats": [("AACL", "2025"), ("$7.5K", "research fellowship"), ("VLM", "on-device")],
