@@ -143,7 +143,7 @@ SKILLS = [
     ("Governance & Security", "Role-based access · Audit logging · Data validation · NIST CSF · FATF guidance"),
 ]
 
-# Cafés: add "beli": "<link to your Beli post>" to any café to show a "See it on Beli" link.
+# Cafes: add "beli": "<link to your Beli post>" to any cafe to show a "See it on Beli" link.
 CAFES = [
     {"name": "Instill Coffee", "loc": "Cedar Park, TX", "stars": 5, "review": "Amazing matcha lattes here and kind workers! Avo toast is great as well!", "images": ["Instill 1.jpg", "Instill 2.jpg"]},
     {"name": "CaPhe.in Coffee", "loc": "Austin, TX", "stars": 4, "review": "Great unique lattes & matchas, but it is so expensive! Worth a try though!", "images": ["Caphein 1.jpg", "Caphein 2.JPG"]},
@@ -162,7 +162,7 @@ def page(title, active, body, desc=None):
     on = ' class="on"'
     nav = "".join(f'<a href="{href}"{on if key == active else ""}>{label}</a>'
                   for key, href, label in [("projects", "/projects/", "Projects"), ("about", "/about/", "About"),
-                                           ("cafes", "/cafes/", "Cafés")])
+                                           ("cafes", "/cafes/", "Cafes")])
     full = SITE["name"] if title is None else f"{title} · {SITE['name']}"
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -349,10 +349,10 @@ def build():
         beli = f'<a class="more" href="{c["beli"]}">See it on Beli</a>' if c.get("beli") else ""
         cards.append(f'<div class="cafe"><div class="img">{imgs}</div><div class="body"><div class="loc">{e(c["loc"])}</div><div class="name">{e(c["name"])}</div>'
                      f'<div class="stars" aria-label="{c["stars"]} out of 5 stars">{stars}</div><div class="rev">{e(c["review"])}</div>{count}{beli}</div></div>')
-    pages["cafes/index.html"] = page("Cafés", "cafes", f"""
-<p class="eyebrow">Café guide</p><h1>Too much matcha</h1>
-<p class="lede">Where I study, work, and drink too much matcha.<br>Know a spot I should try? <a href="mailto:{SITE['email']}?subject=Caf%C3%A9%20suggestion" style="color:var(--accent)">Email me</a>.</p>
-<div class="cafes" style="margin-top:2.5rem">{''.join(cards)}</div>""", "Minji's café guide.")
+    pages["cafes/index.html"] = page("Cafes", "cafes", f"""
+<p class="eyebrow">Cafe guide</p><h1>Too much matcha</h1>
+<p class="lede">Where I study, work, and drink too much matcha.<br>Know a spot I should try? <a href="mailto:{SITE['email']}?subject=Cafe%20suggestion" style="color:var(--accent)">Email me</a>.</p>
+<div class="cafes" style="margin-top:2.5rem">{''.join(cards)}</div>""", "Minji's cafe guide.")
 
     pages["404.html"] = page("Not found", None, '<p class="eyebrow">404</p><h1>Page not found</h1><p class="lede"><a href="/" style="color:var(--accent)">Back home →</a></p>')
 
