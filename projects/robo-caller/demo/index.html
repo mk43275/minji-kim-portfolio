@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live demo: Less Annoying Robo Caller · Minji Kim</title>
+<meta name="description" content="An in-browser demo that listens to how something is said and what is said, and hands frustrated callers to a person sooner.">
+<link rel="icon" type="image/png" href="/photo/teaicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/projects/demo.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="top">
+  <a class="me" href="/"><img src="/photo/Minji%20Headshot.png" alt="">Minji Kim</a>
+  <div class="links"><a href="/">Home</a><a href="/projects/" class="on">Projects</a><a href="/writing/">Writing</a><a href="/about/">About</a><a href="/cafes/">Cafés</a></div>
+</nav>
+<main>
+<a class="back" href="/projects/robo-caller/">← Less Annoying Robo Caller</a>
+<p class="eyebrow">Live demo · ML</p>
+<h1>Can the phone line tell you’re fed up?</h1>
+<p class="lede">Our model hears frustration in two ways at once: the voice (loudness, pitch, how much it jumps around) and the words. Combining both beat either one alone. Try a sample call, type your own line, or speak into your mic.</p>
+
+<div class="demo">
+  <section class="panel" aria-labelledby="h-in">
+    <h2 id="h-in">The call</h2>
+    <p class="small">Sample calls</p>
+    <div class="chips" id="ex"></div>
+    <label for="txt" class="small" style="display:block;margin-top:1rem">What the caller said</label>
+    <textarea id="txt" style="margin-top:.3rem"></textarea>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1rem">
+      <label class="small">Loudness<input id="v-loud" type="range" min="0" max="100" style="width:100%"></label>
+      <label class="small">Pitch<input id="v-pitch" type="range" min="0" max="100" style="width:100%"></label>
+      <label class="small">Pitch swings<input id="v-var" type="range" min="0" max="100" style="width:100%"></label>
+    </div>
+    <div class="field" style="margin-top:1rem">
+      <button class="btn ghost" id="mic" type="button">Use my mic for 4 seconds</button>
+      <span class="small" id="mic-status" aria-live="polite" style="align-self:center"></span>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="h-out">
+    <h2 id="h-out">What the system hears</h2>
+    <table class="t">
+      <thead><tr><th>Signal</th><th style="width:55%">Frustration</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Words only</td><td><div class="bar"><i id="b-text"></i></div></td><td id="n-text"></td></tr>
+        <tr><td>Voice only</td><td><div class="bar"><i id="b-voice"></i></div></td><td id="n-voice"></td></tr>
+        <tr><td><b>Both together</b></td><td><div class="bar"><i id="b-both" style="background:var(--text)"></i></div></td><td id="n-both"></td></tr>
+      </tbody>
+    </table>
+    <div aria-live="polite" style="margin-top:1.2rem">
+      <p class="verdict" id="verdict"></p>
+      <p class="small" id="verdict-why"></p>
+    </div>
+    <ul class="reasons" id="cues"></ul>
+  </section>
+</div>
+
+<div class="explain">
+  <div>
+    <h3>How it works</h3>
+    <ol>
+      <li>The audio is turned into voice features. Our model used MFCCs and mel spectrograms from 7,400+ acted clips (CREMA-D); this demo uses three you can see: loudness, pitch and pitch swings.</li>
+      <li>The words are transcribed and scored for frustration.</li>
+      <li>The two scores are fused. A calm voice can soften angry words, and a raised voice can sharpen polite ones.</li>
+      <li>Above the line, the call goes to a person before the caller hangs up.</li>
+    </ol>
+  </div>
+  <div>
+    <h3>What to keep in mind</h3>
+    <ul>
+      <li>This browser version uses simple, readable rules in place of the trained network, so the numbers show the idea, not the model’s accuracy.</li>
+      <li>Mic audio is measured on your device and thrown away. Nothing is recorded or sent.</li>
+      <li>Typing a line doesn’t transcribe speech; with the mic, only the voice sliders change.</li>
+      <li>Emotion AI can misread accents, disabilities and cultures. A real deployment should only ever escalate to a human, never deny service.</li>
+    </ul>
+  </div>
+</div>
+</main>
+<footer>
+  <span>© 2026 Minji Kim</span>
+  <span><a href="mailto:minjik416@gmail.com">minjik416@gmail.com</a> · <a href="https://www.linkedin.com/in/minjikimut">LinkedIn</a> · <a href="https://github.com/mk43275">GitHub</a> · <a href="/photo/Minji%20Kim%20CV.pdf">CV</a></span>
+</footer>
+</div>
+<script src="demo.js"></script>
+</body>
+</html>
