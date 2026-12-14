@@ -42,7 +42,7 @@
     step(100, () => add('<p class="small">Reading the photo and your question on the device…</p>'));
     s.lines.forEach(([, kind], i) => step(500 + i * 350, () => {
       const r = rows[i];
-      if (kind === 'k') { r.style.background = '#f6e3cf'; }
+      if (kind === 'k') { r.style.background = '#DDE9D3'; }
       if (kind === 'p') { r.style.textDecoration = 'line-through'; r.style.color = '#8f2d1d'; }
       if (kind === 'n') { r.style.color = 'var(--soft)'; }
     }));

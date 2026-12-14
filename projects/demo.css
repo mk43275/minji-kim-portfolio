@@ -8,7 +8,7 @@
 .field { display: flex; gap: .6rem; flex-wrap: wrap; }
 .field input[type=text], .field input[type=url], textarea {
   flex: 1 1 260px; font: inherit; font-size: 1rem; padding: .6rem .75rem; border: 1px solid var(--line);
-  background: #fffaf2; border-radius: 12px; color: var(--text); min-width: 0; }
+  background: #FAFCF7; border-radius: 12px; color: var(--text); min-width: 0; }
 textarea { width: 100%; min-height: 7rem; resize: vertical; }
 input:focus-visible, textarea:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .btn { font: inherit; font-size: .95rem; font-weight: 700; padding: 0 1.3rem; border-radius: 999px; border: 2px solid var(--dark);
@@ -16,7 +16,7 @@ input:focus-visible, textarea:focus-visible, button:focus-visible, select:focus-
 .btn.ghost { background: transparent; color: var(--text); }
 .btn.ghost:hover { border-color: var(--accent); }
 .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
-.chips button { font: inherit; font-size: .82rem; padding: .35rem .7rem; border-radius: 999px; border: 2px solid var(--line); background: #fffaf2; color: var(--text); cursor: pointer; min-height: 36px; }
+.chips button { font: inherit; font-size: .82rem; padding: .35rem .7rem; border-radius: 999px; border: 2px solid var(--line); background: #FAFCF7; color: var(--text); cursor: pointer; min-height: 36px; }
 .chips button:hover { border-color: var(--accent); }
 .verdict { font-size: 1.6rem; font-weight: 700; line-height: 1.2; }
 .verdict.bad { color: #8f2d1d; } .verdict.ok { color: #2f6b3a; } .verdict.mid { color: #9a5b14; }

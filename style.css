@@ -1,17 +1,17 @@
-/* Minji Kim portfolio · "Rumah" theme: warm cream, hand-lettered type, clay accents */
+/* Minji Kim portfolio · "Garden" theme: sage and forest greens, hand-lettered type */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg: #F3EADB;
-  --band: #EADDC6;
-  --card: #F8F1E5;
-  --text: #3A2A21;
-  --soft: #6B5444;
-  --line: #D9C8AE;
-  --dash: #C9B496;
-  --accent: #9B5B30;
-  --deep: #7B4E36;
-  --dark: #5A4438;
+  --bg: #E9EFE4;
+  --band: #DCE6D3;
+  --card: #F3F6EE;
+  --text: #22311F;
+  --soft: #4E5F48;
+  --line: #C3D1B8;
+  --dash: #A9BC9B;
+  --accent: #3F6B3A;
+  --deep: #2F4F2C;
+  --dark: #2E4A33;
   --font: 'Gaegu', ui-sans-serif, system-ui, sans-serif;
   --display: 'Gochi Hand', 'Gaegu', sans-serif;
 }
@@ -167,8 +167,8 @@ footer.big-foot .row2 { display: flex; justify-content: space-between; align-ite
 footer.big-foot .talk { font-family: var(--display); font-size: 3rem; text-transform: uppercase; letter-spacing: .05em; line-height: 1; }
 footer.big-foot .mail { font-size: 1.15rem; text-decoration: underline; text-underline-offset: 5px; }
 footer.big-foot nav { display: flex; gap: 1.6rem; flex-wrap: wrap; font-weight: 700; font-size: .86rem; letter-spacing: .24em; text-transform: uppercase; }
-footer.big-foot a:hover { color: #E7B38A; }
-footer.big-foot .c { margin-top: 2.2rem; font-size: .9rem; color: #D9C8B4; }
+footer.big-foot a:hover { color: #B9D39A; }
+footer.big-foot .c { margin-top: 2.2rem; font-size: .9rem; color: #C3D1B8; }
 
 @media (max-width: 820px) {
   body { font-size: 19px; }
@@ -192,7 +192,7 @@ footer.big-foot .c { margin-top: 2.2rem; font-size: .9rem; color: #D9C8B4; }
 .post table { width: 100%; border-collapse: collapse; font-size: .95rem; background: var(--card); }
 .post th, .post td { text-align: left; padding: .55rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
 .post th { font-weight: 700; border-bottom: 2px solid var(--text); }
-.post tr.hl td { background: #f4e2d6; font-weight: 700; }
+.post tr.hl td { background: #DDE9D3; font-weight: 700; }
 .post figure { margin: 1.8rem 0; }
 .post figure img { width: 100%; max-width: 560px; display: block; border: 2px solid var(--line); border-radius: 12px; background: #fff; }
 .post figcaption { color: var(--soft); font-size: .92rem; margin-top: .5rem; }
