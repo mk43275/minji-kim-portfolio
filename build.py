@@ -46,42 +46,42 @@ PROJECTS = [
      "problem": "Black-box blockers flag real sites, so people tune out warnings.",
      "did": ["Compared 6+ models on 10K+ labeled URLs", "Cut 50 features to 13 so every flag is explainable", "Built a live URL checker and tested it with real users"],
      "why": "Fewer false alarms keep people listening.",
-     "links": [("Try the live demo", "/projects/phish-in-the-web/demo/")]},
+     "links": []},
     {"slug": "federated-aml", "title": "Federated AI for AML", "year": "2026", "tags": ["Governance", "Research"],
      "desc": "Governing cross-border AI that fights money laundering.",
      "stats": [("4+", "jurisdictions"), ("3", "model setups"), ("CRI", "partner")],
      "problem": "Banks can't share data across borders. Launderers can.",
      "did": ["Comparing AML data-sharing rules across 4+ jurisdictions", "Benchmarking local, central, and federated models", "Drafting a governance framework with the Cyber Risk Institute"],
      "why": "Data stays local, but someone still has to be accountable.",
-     "links": [("Watch the live demo", "/projects/federated-aml/demo/")]},
+     "links": []},
     {"slug": "revision", "title": "ReVision", "year": "2025", "tags": ["Publication", "ML"],
      "desc": "Privacy-preserving visual instructions. Published at IJCNLP–AACL 2025.",
      "stats": [("AACL", "2025"), ("$7.5K", "research fellowship"), ("VLM", "on-device")],
      "problem": "Visual assistants see more of your life than they need.",
      "did": ["Co-authored a new dataset and VLM baseline", "Rewrote instructions so private details stay private", "Funded by UT's Undergraduate Research Fellowship"],
      "why": "Helpful AI shouldn't cost your privacy.",
-     "links": [("Try the live demo", "/projects/revision/demo/"), ("Read on arXiv", "https://arxiv.org/abs/2502.14780")]},
+     "links": [("Read on arXiv", "https://arxiv.org/abs/2502.14780")]},
     {"slug": "research-dashboard", "title": "Researcher Commercialization Dashboard", "year": "2026", "tags": ["Data", "AI"],
      "desc": "Finds Virginia researchers with startup potential.",
      "stats": [("200K+", "publications"), ("AWS", "vector search"), ("VA", "statewide")],
      "problem": "Great research rarely reaches the investors who could fund it.",
      "did": ["Built vector search over 200K+ publications", "Ranked researchers by commercialization signals", "Shipped it on AWS for VIPC"],
      "why": "Turns papers into leads people can act on.",
-     "links": [("Try the live demo", "/projects/research-dashboard/demo/")]},
+     "links": []},
     {"slug": "robo-caller", "title": "Less Annoying Robo Caller", "year": "2025", "tags": ["ML"],
      "desc": "Hears frustration in a caller's voice and words.",
      "stats": [("+30%", "vs. one mode"), ("7.4K", "audio clips"), ("Live", "prototype")],
      "problem": "Phone bots can't tell when a caller is about to hang up angry.",
      "did": ["Fused speech audio with transcribed text", "Trained on 7,400+ labeled clips", "Tested it on live voice input"],
      "why": "Noticing frustration gets people to a human sooner.",
-     "links": [("Try the live demo", "/projects/robo-caller/demo/")]},
+     "links": []},
     {"slug": "safer-pittsburgh", "title": "Safer City for Pittsburgh", "year": "2025", "tags": ["Data"],
      "desc": "Mapped property decay hotspots for the city.",
      "stats": [("100K+", "records merged"), ("4K", "properties"), ("CDO", "presented to")],
      "problem": "The city's property data had gaps too big to plan around.",
      "did": ["Merged 100K+ outside records to fill gaps", "Mapped deterioration hotspots in Power BI", "Presented fixes to the Chief Data Officer"],
      "why": "Better data sends inspectors where they're needed.",
-     "links": [("Try the live demo", "/projects/safer-pittsburgh/demo/")]},
+     "links": []},
 ]
 PROJECT_FILTERS = ["Governance", "Security", "ML", "Data", "Publication"]
 
@@ -205,10 +205,10 @@ def footer():
 
 def project_rows(ps):
     return '<div class="rows">' + "".join(
-        f'<a class="row" href="/projects/{p["slug"]}/{"#demo" if (ROOT / "projects" / p["slug"] / "demo").exists() else ""}" data-tags="{e(" ".join(p["tags"]))}"><span class="n">{i+1:02d}</span>'
+        f'<a class="row" href="/projects/{p["slug"]}/" data-tags="{e(" ".join(p["tags"]))}"><span class="n">{i+1:02d}</span>'
         f'<div class="anim" aria-hidden="true">{ANIMS.get(p["slug"], "")}</div>'
         f'<div class="body"><div class="t">{e(p["title"])}</div><div class="d">{br(p["desc"])}</div></div>'
-        f'<span class="go">{"Try it →" if (ROOT / "projects" / p["slug"] / "demo").exists() else "Read →"}</span></a>'
+        f'<span class="go">View →</span></a>'
         for i, p in enumerate(ps)) + "</div>"
 
 def writing_cards(ws):
@@ -255,7 +255,7 @@ def filters(opts):
 
 def demo_section(slug):
     """Pull a project's live demo (projects/<slug>/demo/) into its project page, under the numbers."""
-    f = ROOT / "projects" / slug / "demo" / "index.html"
+    f = ROOT / "projects" / slug / "demo" / "body.html"
     if not f.exists():
         return "", ""
     t = f.read_text(encoding="utf-8")
@@ -310,7 +310,7 @@ def build():
     for p in PROJECTS:
         stats = "".join(f'<div class="stat"><b>{e(b)}</b><span>{e(l)}</span></div>' for b, l in p["stats"])
         did = "".join(f"<li>{e(x)}</li>" for x in p["did"])
-        links = "".join(f'<a class="btn{" p" if i == 0 else ""}" href="{u}">{e(l)} ↗</a>' for i, (l, u) in enumerate((l, u) for l, u in p["links"] if "/demo/" not in u))
+        links = "".join(f'<a class="btn{" p" if i == 0 else ""}" href="{u}">{e(l)} ↗</a>' for i, (l, u) in enumerate((l, u) for l, u in p["links"] ))
         demo_head, demo_body = demo_section(p["slug"])
         pages[f"projects/{p['slug']}/index.html"] = page(p["title"], "projects", f"""
 <a class="back" href="/projects/">← All projects</a>

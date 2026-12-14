@@ -24,7 +24,7 @@ Styles are in `style.css`. Images and the CV PDF are in `photo/`.
 
 ## Live demos
 
-Each project with a demo has one at `/projects/<slug>/demo/` (plain HTML + JS, shared styles in `projects/demo.css`).
+Each demo shows on its project page under the numbers. Its source is `projects/<slug>/demo/body.html` + `demo.js`, pulled in by `build.py`; `/demo/` URLs just redirect to the project page.
 Project animations are inline SVGs in `anims.py`.
 
 ## Cafe posts from Beli
