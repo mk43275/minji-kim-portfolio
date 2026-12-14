@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live demo: Phish in the Web · Minji Kim</title>
+<meta name="description" content="Paste a link and see, feature by feature, why it looks safe or phishy. Runs in your browser; the link is never visited.">
+<link rel="icon" type="image/png" href="/photo/teaicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Gochi+Hand&display=swap">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/projects/demo.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="Main">
+  <a class="me" href="/">Minji Kim</a>
+  <div class="links"><a href="/projects/" class="on">Projects</a><a href="/about/">About</a><a href="/cafes/">Cafes</a></div>
+</nav>
+<main>
+<a class="back" href="/projects/phish-in-the-web/">← Phish in the Web</a>
+<p class="eyebrow">Live demo · Security · ML</p>
+<h1>Is this link a phish?</h1>
+<p class="lede">Paste any link. The checker breaks it into the same URL features our model learned from, then shows exactly which ones raised or lowered the risk. Nothing is sent anywhere and the link is never opened.</p>
+
+<div class="demo">
+  <section class="panel" aria-labelledby="h-in">
+    <h2 id="h-in">Check a link</h2>
+    <form id="f" class="field" autocomplete="off">
+      <label for="url" class="sr">Link to check</label>
+      <input id="url" type="text" inputmode="url" spellcheck="false" placeholder="https://example.com/login">
+      <button class="btn" type="submit">Check</button>
+    </form>
+    <p class="small" style="margin-top:.6rem">Or try one of these made-up examples:</p>
+    <div class="chips" id="ex"></div>
+    <div id="out" aria-live="polite" style="margin-top:1.4rem"></div>
+  </section>
+  <section class="panel" aria-labelledby="h-why">
+    <h2 id="h-why">Why</h2>
+    <p class="small" id="why-empty">Check a link to see the features that drove the score.</p>
+    <ul class="reasons" id="reasons"></ul>
+    <details style="margin-top:1rem"><summary class="small" style="cursor:pointer">All 25 URL features</summary>
+      <table class="t" style="margin-top:.6rem"><thead><tr><th>Feature</th><th>Value</th></tr></thead><tbody id="feat"></tbody></table>
+    </details>
+  </section>
+</div>
+
+<div class="explain">
+  <div>
+    <h3>How it works</h3>
+    <ol>
+      <li>The link is split into its parts: scheme, hostname, path and query.</li>
+      <li>25 features are counted, the same URL features our Random Forest was trained on (dots, dashes, @ signs, IP hosts, sensitive words and more).</li>
+      <li>Each feature adds or removes risk, and the reasons are listed in plain language, so a non-expert can see why a link was flagged.</li>
+    </ol>
+  </div>
+  <div>
+    <h3>What to keep in mind</h3>
+    <ul>
+      <li>This is a lightweight, explainable version that runs in the browser. Our full model reached 98% accuracy using 13 features that also read the page's content, which a browser can't safely fetch.</li>
+      <li>The weights here are set by hand to mirror what the model found important, so treat the score as a guide, not a guarantee.</li>
+      <li>A clean score never means a site is safe to give your password to. When in doubt, type the address yourself.</li>
+    </ul>
+  </div>
+</div>
+</main>
+<footer class="big-foot">
+  <div class="row2">
+    <div><p class="talk">Let's talk</p><a class="mail" href="mailto:minjik416@gmail.com">minjik416@gmail.com</a></div>
+    <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/minjikimut">LinkedIn</a><a href="https://github.com/mk43275">GitHub</a><a href="/photo/Minji%20Kim%20CV.pdf">CV</a></nav>
+  </div>
+  <p class="c">© 2026 Minji Kim</p>
+</footer>
+</div>
+<script src="demo.js"></script>
+</body>
+</html>
