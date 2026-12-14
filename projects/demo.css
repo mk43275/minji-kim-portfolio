@@ -1,3 +1,5 @@
+/* Demo pages use the light version of the palette so inputs, charts and verdict colors stay readable. */
+body { --bg: #E9EFE4; --band: #DCE6D3; --card: #F3F6EE; --text: #3A2A21; --soft: #6B5444; --line: #C3D1B8; --dash: #A9BC9B; --accent: #3F6B3A; --deep: #7B4E36; }
 /* Shared styles for the live project demos (/projects/<slug>/demo/) */
 .back { display: inline-block; font-size: .9rem; color: var(--soft); margin-bottom: 1.4rem; }
 .back:hover { color: var(--accent); }
