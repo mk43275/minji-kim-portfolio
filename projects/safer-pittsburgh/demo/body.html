@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live demo: Safer City for Pittsburgh · Minji Kim</title>
+<meta name="description" content="Rank Pittsburgh ZIP codes by condemned and dead-end property risk, using the city&#x27;s real data, and see how priorities change the list.">
+<link rel="icon" type="image/png" href="/photo/teaicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Gochi+Hand&display=swap">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/projects/demo.css">
+</head>
+<body>
+<div class="wrap">
+<nav class="top" aria-label="Main">
+  <a class="me" href="/">Minji Kim</a>
+  <div class="links"><a href="/projects/" class="on">Projects</a><a href="/about/">About</a><a href="/cafes/">Cafes</a></div>
+</nav>
+<main>
+<a class="back" href="/projects/safer-pittsburgh/">← Safer City for Pittsburgh</a>
+<p class="eyebrow">Live demo · Data</p>
+<h1>Where should inspectors go first?</h1>
+<p class="lede">The city’s real condemned and dead-end property data. Change what matters and the hotspots re-rank.</p>
+
+<div class="demo">
+  <section class="panel" aria-labelledby="h-w">
+    <h2 id="h-w">What matters most?</h2>
+    <div style="display:grid;gap:.9rem">
+      <label class="small">Failed their last inspection <span id="o-fail"></span><input id="w-fail" type="range" min="0" max="10" value="7" style="width:100%"></label>
+      <label class="small">Case still open <span id="o-active"></span><input id="w-active" type="range" min="0" max="10" value="5" style="width:100%"></label>
+      <label class="small">Condemned (not just dead-end) <span id="o-cond"></span><input id="w-cond" type="range" min="0" max="10" value="4" style="width:100%"></label>
+      <label class="small"><input id="w-rate" type="checkbox"> Compare by share of properties, not raw counts</label>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1.4rem">
+      <div><b style="font-size:1.6rem;display:block">4,346</b><span class="small">raw records</span></div>
+      <div><b style="font-size:1.6rem;display:block">2,802</b><span class="small">unique properties</span></div>
+      <div><b style="font-size:1.6rem;display:block">2</b><span class="small">outside datasets used to fill gaps</span></div>
+    </div>
+    <div id="detail" aria-live="polite" style="margin-top:1.4rem"></div>
+  </section>
+  <section class="panel" aria-labelledby="h-r">
+    <h2 id="h-r">Hotspots by ZIP code</h2>
+    <table class="t"><thead><tr><th>ZIP</th><th>Area (roughly)</th><th style="width:40%">Priority</th></tr></thead><tbody id="rank"></tbody></table>
+    <p class="small" style="margin-top:.6rem">Select a row for details. ZIPs with 10+ properties.</p>
+  </section>
+</div>
+
+<div class="explain">
+  <div>
+    <h3>How it works</h3>
+    <ol><li>Removed duplicate parcels from the city’s data.</li><li>Filled missing addresses from county and city records.</li><li>Scored each ZIP code by your weights.</li></ol>
+  </div>
+  <div>
+    <h3>Keep in mind</h3>
+    <ul><li>Data is a 2023 snapshot.</li><li>About a quarter of addresses had no ZIP code.</li><li>No owner names are shown.</li></ul>
+  </div>
+</div>
+</main>
+<footer class="big-foot">
+  <div class="row2">
+    <div><p class="talk">Let's talk</p><a class="mail" href="mailto:minjik416@gmail.com">minjik416@gmail.com</a></div>
+    <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/minjikimut">LinkedIn</a><a href="https://github.com/mk43275">GitHub</a><a href="/photo/Minji%20Kim%20CV.pdf">CV</a></nav>
+  </div>
+  <p class="c">© 2026 Minji Kim</p>
+</footer>
+</div>
+<script src="demo.js"></script>
+</body>
+</html>
