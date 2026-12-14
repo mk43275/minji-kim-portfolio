@@ -173,16 +173,16 @@
   // ---------------------------------------------------------------- scenarios
   const SCENARIOS = [
     { key: "normal", title: "Four institutions train one model",
-      text: "Each institution trains on its own synthetic transactions and sends only a model update. The aggregator combines them into one shared model.",
+      text: "Each trains on its own data and sends only a model update.",
       attack: false, safeguards: true, noise: 0 },
     { key: "attack_open", title: "A compromised participant, no safeguards",
-      text: "The fintech's system is compromised and sends updates that push the model the wrong way. With no checks at the aggregator, detection collapses for everyone.",
+      text: "The fintech sends bad updates. With no checks, detection collapses for everyone.",
       attack: true, safeguards: false, noise: 0 },
     { key: "attack_guarded", title: "Same attack, safeguards on",
-      text: "The aggregator clips every update and rejects any that is far larger than the others. The fintech's updates are rejected and logged, and the other three keep training.",
+      text: "The aggregator rejects and logs the bad updates. The other three keep training.",
       attack: true, safeguards: true, noise: 0 },
     { key: "privacy", title: "Adding privacy noise",
-      text: "Random noise is added to each combined update so it reveals less about any customer. More noise means more privacy and less detection.",
+      text: "Noise hides customer details. More noise, more privacy, less detection.",
       attack: false, safeguards: true, noise: 1.0 },
   ];
 

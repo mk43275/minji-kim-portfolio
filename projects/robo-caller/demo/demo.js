@@ -50,8 +50,8 @@
     else { vd.className = 'verdict ok'; vd.textContent = 'All good. The bot can keep helping.'; }
     const miss = Math.abs(t - v) > 0.15;
     $('verdict-why').textContent = miss
-      ? `Words and voice disagree (${Math.round(t * 100)}% vs ${Math.round(v * 100)}%). Using only one would ${t > v ? 'over' : 'under'}-react; together they balance out.`
-      : 'Words and voice agree, which makes the call more certain.';
+      ? `Words say ${Math.round(t * 100)}%, voice says ${Math.round(v * 100)}%. Together they balance out.`
+      : 'Words and voice agree.';
     const ul = $('cues'); ul.innerHTML = '';
     tc.concat(vc).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).forEach(([label, d]) => {
       const li = document.createElement('li'); li.className = d > 0 ? 'up' : 'down';

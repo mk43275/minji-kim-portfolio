@@ -105,7 +105,7 @@
 <a class="back" href="/projects/federated-aml/">← Federated AI for AML</a>
 <p class="eyebrow">Live demo · Brumley Fellowship</p>
 <h1>Training one AML model without sharing data</h1>
-<p class="lede">Four kinds of US financial institutions train a shared money-laundering detector. Only model updates move, and the aggregator enforces governance controls. This runs live in your browser on synthetic data.</p>
+<p class="lede">Four US financial institutions train one money-laundering detector without sharing data. Runs live on synthetic data.</p>
 
 <div class="scenario" aria-live="polite">
   <span class="live"><i></i>Running now</span>
@@ -126,7 +126,7 @@
       <g id="agg"><rect x="225" y="128" width="150" height="64" rx="6"/><text x="300" y="156" text-anchor="middle" font-weight="700" font-size="14">Aggregator</text><text x="300" y="175" text-anchor="middle" font-size="11">screens · combines · logs</text></g>
       <g id="packets"></g>
     </svg>
-    <p class="note">Orange dots are model updates. A dark red dot that stops short was rejected. Raw transactions never leave an institution.</p>
+    <p class="note">Orange dots are updates. A dark red dot that stops short was rejected. Raw data never moves.</p>
   </section>
 
   <section class="panel" aria-labelledby="h-res">
@@ -173,23 +173,12 @@
 
 <div class="explain">
   <div>
-    <h3>How a round works</h3>
-    <ol>
-      <li>The aggregator sends the current shared model to every institution.</li>
-      <li>Each one trains it on its own transactions. The data stays put.</li>
-      <li>Each sends back only the change to the model.</li>
-      <li>The aggregator screens, clips and combines the updates, and logs every decision.</li>
-      <li>Each institution tests the new model on its own holdout data and reports only the score.</li>
-    </ol>
+    <h3>How it works</h3>
+    <ol><li>Each institution trains the shared model on its own data.</li><li>Only model updates are sent to the aggregator.</li><li>The aggregator screens, combines and logs them.</li></ol>
   </div>
   <div>
-    <h3>What to keep in mind</h3>
-    <ul>
-      <li>All data is synthetic and cleaner than real laundering, so the exact numbers are illustrative.</li>
-      <li>Secure aggregation is simulated: here the aggregator sees each update so the log can show what each safeguard did.</li>
-      <li>The model is a simple, explainable logistic regression, so every alert can be traced back to its reasons.</li>
-      <li>The privacy noise is illustrative and not tied to a formal privacy budget.</li>
-    </ul>
+    <h3>Keep in mind</h3>
+    <ul><li>Synthetic data, so the numbers are illustrative.</li><li>Secure aggregation and privacy noise are simplified.</li></ul>
   </div>
 </div>
 

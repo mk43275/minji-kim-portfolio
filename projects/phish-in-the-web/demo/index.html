@@ -20,7 +20,7 @@
 <a class="back" href="/projects/phish-in-the-web/">← Phish in the Web</a>
 <p class="eyebrow">Live demo · Security · ML</p>
 <h1>Is this link a phish?</h1>
-<p class="lede">Paste any link. The checker breaks it into the same URL features our model learned from, then shows exactly which ones raised or lowered the risk. Nothing is sent anywhere and the link is never opened.</p>
+<p class="lede">Paste a link to see its phishing risk and why. Nothing is sent, and the link is never opened.</p>
 
 <div class="demo">
   <section class="panel" aria-labelledby="h-in">
@@ -30,7 +30,7 @@
       <input id="url" type="text" inputmode="url" spellcheck="false" placeholder="https://example.com/login">
       <button class="btn" type="submit">Check</button>
     </form>
-    <p class="small" style="margin-top:.6rem">Or try one of these made-up examples:</p>
+    <p class="small" style="margin-top:.6rem">Or try an example:</p>
     <div class="chips" id="ex"></div>
     <div id="out" aria-live="polite" style="margin-top:1.4rem"></div>
   </section>
@@ -47,19 +47,11 @@
 <div class="explain">
   <div>
     <h3>How it works</h3>
-    <ol>
-      <li>The link is split into its parts: scheme, hostname, path and query.</li>
-      <li>25 features are counted, the same URL features our Random Forest was trained on (dots, dashes, @ signs, IP hosts, sensitive words and more).</li>
-      <li>Each feature adds or removes risk, and the reasons are listed in plain language, so a non-expert can see why a link was flagged.</li>
-    </ol>
+    <ol><li>Splits the link into its parts.</li><li>Counts the same 25 URL features our model learned from.</li><li>Shows which ones raised or lowered the risk.</li></ol>
   </div>
   <div>
-    <h3>What to keep in mind</h3>
-    <ul>
-      <li>This is a lightweight, explainable version that runs in the browser. Our full model reached 98% accuracy using 13 features that also read the page's content, which a browser can't safely fetch.</li>
-      <li>The weights here are set by hand to mirror what the model found important, so treat the score as a guide, not a guarantee.</li>
-      <li>A clean score never means a site is safe to give your password to. When in doubt, type the address yourself.</li>
-    </ul>
+    <h3>Keep in mind</h3>
+    <ul><li>This is a light browser version with hand-set weights. The full model hit 98% by also reading page content.</li><li>A low score isn’t a guarantee. When in doubt, type the address yourself.</li></ul>
   </div>
 </div>
 </main>

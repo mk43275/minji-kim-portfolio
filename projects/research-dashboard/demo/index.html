@@ -20,7 +20,7 @@
 <a class="back" href="/projects/research-dashboard/">← Researcher Commercialization Dashboard</a>
 <p class="eyebrow">Live demo · Data · AI</p>
 <h1>Which labs could become companies?</h1>
-<p class="lede">The real dashboard runs vector search over 200K+ publications and ranks Virginia researchers by commercialization signals. This demo does the same thing, in your browser, on a small made-up set of labs.</p>
+<p class="lede">Search labs by topic and rank them by startup signals. The real tool covers 200K+ publications; this one uses made-up labs.</p>
 
 <div class="demo">
   <section class="panel" aria-labelledby="h-q">
@@ -48,19 +48,11 @@
 <div class="explain">
   <div>
     <h3>How it works</h3>
-    <ol>
-      <li>Every lab’s publications are turned into vectors, so a search finds related work even with different words.</li>
-      <li>Each match is scored on commercialization signals: patents, industry ties, startup-type grants and citation growth.</li>
-      <li>Relevance × signals gives a ranked list of leads for VIPC’s investment and outreach teams.</li>
-    </ol>
+    <ol><li>Finds related work by meaning, not exact words.</li><li>Scores patents, industry ties, startup grants and citation growth.</li><li>Ranks the strongest leads.</li></ol>
   </div>
   <div>
-    <h3>What to keep in mind</h3>
-    <ul>
-      <li>Every lab and number here is made up. The real tool runs on AWS over public publication data.</li>
-      <li>The browser uses simple word-overlap similarity in place of the production embeddings.</li>
-      <li>Signals point to people worth a conversation. They don’t measure the quality of anyone’s research.</li>
-    </ul>
+    <h3>Keep in mind</h3>
+    <ul><li>All labs and numbers are made up.</li><li>Signals flag who to talk to, not research quality.</li></ul>
   </div>
 </div>
 </main>

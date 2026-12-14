@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="/photo/teaicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Gochi+Hand&display=swap">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/projects/demo.css">
 </head>
 <body>
 <div class="wrap">
@@ -21,12 +22,59 @@
 <p class="eyebrow">ML · 2025</p><h1>Less Annoying Robo Caller</h1><p class="lede">Hears frustration in a caller&#x27;s voice and words.</p>
 <div class="proj-anim"><div class="anim" aria-hidden="true"><svg viewBox="0 0 168 100" role="img" aria-label="Animation: a voice waveform filling a frustration meter"><g fill="#5A4438"><rect x="14" y="22" width="6" height="56" rx="3" style="animation:wave 0.9s ease-in-out 0.0s infinite"></rect><rect x="25" y="22" width="6" height="56" rx="3" style="animation:wave 1.05s ease-in-out 0.07s infinite"></rect><rect x="36" y="22" width="6" height="56" rx="3" style="animation:wave 1.2s ease-in-out 0.14s infinite"></rect><rect x="47" y="22" width="6" height="56" rx="3" style="animation:wave 1.35s ease-in-out 0.21000000000000002s infinite"></rect><rect x="58" y="22" width="6" height="56" rx="3" style="animation:wave 0.9s ease-in-out 0.28s infinite"></rect><rect x="69" y="22" width="6" height="56" rx="3" style="animation:wave 1.05s ease-in-out 0.35000000000000003s infinite"></rect><rect x="80" y="22" width="6" height="56" rx="3" style="animation:wave 1.2s ease-in-out 0.42000000000000004s infinite"></rect><rect x="91" y="22" width="6" height="56" rx="3" style="animation:wave 1.35s ease-in-out 0.49000000000000005s infinite"></rect><rect x="102" y="22" width="6" height="56" rx="3" style="animation:wave 0.9s ease-in-out 0.56s infinite"></rect></g><rect x="118" y="20" width="14" height="60" rx="7" fill="none" stroke="#3A2A21" stroke-width="2.5" stroke-linecap="round"></rect><rect x="121" y="40" width="8" height="37" rx="4" fill="#8f2d1d" style="animation:grow 2.6s ease-in-out infinite;transform-origin:bottom"></rect><path d="M142 40l10 10-10 10" fill="none" stroke="#3A2A21" stroke-width="2.5" stroke-linecap="round"></path></svg></div></div>
 <div class="stats"><div class="stat"><b>+30%</b><span>vs. one mode</span></div><div class="stat"><b>7.4K</b><span>audio clips</span></div><div class="stat"><b>Live</b><span>prototype</span></div></div>
-<div class="three">
-  <div><h3>Problem</h3><p>Automated phone lines can&#x27;t tell when a caller is about to hang up angry.</p></div>
-  <div><h3>What I did</h3><ul><li>Fused speech audio with transcribed text</li><li>Trained on 7,400+ labeled clips</li><li>Tested it on live voice input</li></ul></div>
-  <div><h3>Why it matters</h3><p>Systems that notice emotion can hand people to a human sooner.</p></div>
+<section id="demo" class="live-demo"><div class="sec"><h2>Try it live</h2></div><p class="lede">Our model listens to the voice and the words together. Try a sample call, type a line, or use your mic.</p>
+
+<div class="demo">
+  <section class="panel" aria-labelledby="h-in">
+    <h2 id="h-in">The call</h2>
+    <p class="small">Sample calls</p>
+    <div class="chips" id="ex"></div>
+    <label for="txt" class="small" style="display:block;margin-top:1rem">What the caller said</label>
+    <textarea id="txt" style="margin-top:.3rem"></textarea>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1rem">
+      <label class="small">Loudness<input id="v-loud" type="range" min="0" max="100" style="width:100%"></label>
+      <label class="small">Pitch<input id="v-pitch" type="range" min="0" max="100" style="width:100%"></label>
+      <label class="small">Pitch swings<input id="v-var" type="range" min="0" max="100" style="width:100%"></label>
+    </div>
+    <div class="field" style="margin-top:1rem">
+      <button class="btn ghost" id="mic" type="button">Use my mic for 4 seconds</button>
+      <span class="small" id="mic-status" aria-live="polite" style="align-self:center"></span>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="h-out">
+    <h2 id="h-out">What the system hears</h2>
+    <table class="t">
+      <thead><tr><th>Signal</th><th style="width:55%">Frustration</th><th></th></tr></thead>
+      <tbody>
+        <tr><td>Words only</td><td><div class="bar"><i id="b-text"></i></div></td><td id="n-text"></td></tr>
+        <tr><td>Voice only</td><td><div class="bar"><i id="b-voice"></i></div></td><td id="n-voice"></td></tr>
+        <tr><td><b>Both together</b></td><td><div class="bar"><i id="b-both" style="background:var(--text)"></i></div></td><td id="n-both"></td></tr>
+      </tbody>
+    </table>
+    <div aria-live="polite" style="margin-top:1.2rem">
+      <p class="verdict" id="verdict"></p>
+      <p class="small" id="verdict-why"></p>
+    </div>
+    <ul class="reasons" id="cues"></ul>
+  </section>
 </div>
-<div class="btns"><a class="btn p" href="/projects/robo-caller/demo/">Try the live demo ↗</a></div>
+
+<div class="explain">
+  <div>
+    <h3>How it works</h3>
+    <ol><li>Voice: loudness, pitch and how much it swings.</li><li>Words: scored for frustration.</li><li>Together they beat either one alone. High scores go to a person.</li></ol>
+  </div>
+  <div>
+    <h3>Keep in mind</h3>
+    <ul><li>Simple rules stand in for the trained model.</li><li>Mic audio stays on your device and is never saved.</li><li>Emotion AI can misread people, so it should only route callers to a human, never refuse them.</li></ul>
+  </div>
+</div><script src="/projects/robo-caller/demo/demo.js"></script></section>
+<div class="three">
+  <div><h3>Problem</h3><p>Phone bots can&#x27;t tell when a caller is about to hang up angry.</p></div>
+  <div><h3>What I did</h3><ul><li>Fused speech audio with transcribed text</li><li>Trained on 7,400+ labeled clips</li><li>Tested it on live voice input</li></ul></div>
+  <div><h3>Why it matters</h3><p>Noticing frustration gets people to a human sooner.</p></div>
+</div>
+
 </main>
 <footer class="big-foot">
   <div class="row2">
