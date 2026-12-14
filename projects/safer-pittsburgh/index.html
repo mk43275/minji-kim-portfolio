@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="/photo/teaicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Gochi+Hand&display=swap">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/projects/demo.css">
 </head>
 <body>
 <div class="wrap">
@@ -21,12 +22,56 @@
 <p class="eyebrow">Data · 2025</p><h1>Safer City for Pittsburgh</h1><p class="lede">Mapped property decay hotspots for the city.</p>
 <div class="proj-anim"><div class="anim" aria-hidden="true"><svg viewBox="0 0 168 100" role="img" aria-label="Animation: a grid of city blocks with hotspots lighting up"><g><rect x="14" y="10" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="34" y="10" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="54" y="10" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="74" y="10" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="94" y="10" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="114" y="10" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="134" y="10" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="14" y="30" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="34" y="30" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="54" y="30" width="16" height="16" rx="3" fill="#9B5B30" style="animation:hot 2s ease-in-out 0.0s infinite"></rect><rect x="74" y="30" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="94" y="30" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="114" y="30" width="16" height="16" rx="3" fill="#9B5B30" style="animation:hot 2s ease-in-out 0.0s infinite"></rect><rect x="134" y="30" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="14" y="50" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="34" y="50" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="54" y="50" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="74" y="50" width="16" height="16" rx="3" fill="#9B5B30" style="animation:hot 2s ease-in-out 0.8s infinite"></rect><rect x="94" y="50" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="114" y="50" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="134" y="50" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="14" y="70" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="34" y="70" width="16" height="16" rx="3" fill="#9B5B30" style="animation:hot 2s ease-in-out 0.4s infinite"></rect><rect x="54" y="70" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="74" y="70" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="94" y="70" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="114" y="70" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect><rect x="134" y="70" width="16" height="16" rx="3" fill="#E4CFAF" style=""></rect></g></svg></div></div>
 <div class="stats"><div class="stat"><b>100K+</b><span>records merged</span></div><div class="stat"><b>4K</b><span>properties</span></div><div class="stat"><b>CDO</b><span>presented to</span></div></div>
+<section id="demo" class="live-demo"><div class="sec"><h2>Try it live</h2></div><p class="lede">These are the city’s real condemned and dead-end property records, cleaned and merged with county and city data to fill in missing addresses. Change what matters most and watch the hotspot list re-rank.</p>
+
+<div class="demo">
+  <section class="panel" aria-labelledby="h-w">
+    <h2 id="h-w">What matters most?</h2>
+    <div style="display:grid;gap:.9rem">
+      <label class="small">Failed their last inspection <span id="o-fail"></span><input id="w-fail" type="range" min="0" max="10" value="7" style="width:100%"></label>
+      <label class="small">Case still open <span id="o-active"></span><input id="w-active" type="range" min="0" max="10" value="5" style="width:100%"></label>
+      <label class="small">Condemned (not just dead-end) <span id="o-cond"></span><input id="w-cond" type="range" min="0" max="10" value="4" style="width:100%"></label>
+      <label class="small"><input id="w-rate" type="checkbox"> Compare by share of properties, not raw counts</label>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-top:1.4rem">
+      <div><b style="font-size:1.6rem;display:block">4,346</b><span class="small">raw records</span></div>
+      <div><b style="font-size:1.6rem;display:block">2,802</b><span class="small">unique properties</span></div>
+      <div><b style="font-size:1.6rem;display:block">2</b><span class="small">outside datasets used to fill gaps</span></div>
+    </div>
+    <div id="detail" aria-live="polite" style="margin-top:1.4rem"></div>
+  </section>
+  <section class="panel" aria-labelledby="h-r">
+    <h2 id="h-r">Hotspots by ZIP code</h2>
+    <table class="t"><thead><tr><th>ZIP</th><th>Area (roughly)</th><th style="width:40%">Priority</th></tr></thead><tbody id="rank"></tbody></table>
+    <p class="small" style="margin-top:.6rem">Select a row for its breakdown. ZIPs with at least 10 properties shown.</p>
+  </section>
+</div>
+
+<div class="explain">
+  <div>
+    <h3>How it works</h3>
+    <ol>
+      <li>Started from the city’s condemned and dead-end properties dataset (WPRDC), removing duplicate parcels.</li>
+      <li>Filled missing addresses by matching parcel IDs to Allegheny County assessments and City-owned property data.</li>
+      <li>Grouped properties by ZIP code and scored each area by the factors you weight.</li>
+    </ol>
+  </div>
+  <div>
+    <h3>What to keep in mind</h3>
+    <ul>
+      <li>Counts come from our project’s cleaned 2023 snapshot, not today’s data.</li>
+      <li>About a quarter of addresses had no ZIP code, so they aren’t on this list.</li>
+      <li>Area names are approximate; ZIP codes cross neighborhood lines.</li>
+      <li>No owner names are shown. The goal is to guide inspections, not single people out.</li>
+    </ul>
+  </div>
+</div><script src="/projects/safer-pittsburgh/demo/demo.js"></script></section>
 <div class="three">
   <div><h3>Problem</h3><p>The city&#x27;s property data had gaps too big to plan around.</p></div>
   <div><h3>What I did</h3><ul><li>Merged 100K+ outside records to fill gaps</li><li>Mapped deterioration hotspots in Power BI</li><li>Presented fixes to the Chief Data Officer</li></ul></div>
   <div><h3>Why it matters</h3><p>Better data points inspectors to the blocks that need them.</p></div>
 </div>
-<div class="btns"><a class="btn p" href="/projects/safer-pittsburgh/demo/">Try the live demo ↗</a></div>
+
 </main>
 <footer class="big-foot">
   <div class="row2">

@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="/photo/teaicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Gochi+Hand&display=swap">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/projects/demo.css">
 </head>
 <body>
 <div class="wrap">
@@ -21,12 +22,48 @@
 <p class="eyebrow">Publication · ML · 2025</p><h1>ReVision</h1><p class="lede">Privacy-preserving visual instructions.<br>Published at IJCNLP–AACL 2025.</p>
 <div class="proj-anim"><div class="anim" aria-hidden="true"><svg viewBox="0 0 168 100" role="img" aria-label="Animation: private lines struck out before a question is sent"><rect x="10" y="14" width="64" height="72" rx="6" fill="none" stroke="#3A2A21" stroke-width="2.5" stroke-linecap="round"></rect><path d="M20 30h44M20 44h44" stroke="#C9A27E" stroke-width="3"></path><path d="M20 58h44M20 72h30" stroke="#8f2d1d" stroke-width="3"></path><path d="M18 58h48M18 72h34" stroke="#8f2d1d" stroke-width="2" style="animation:strike 3.2s infinite"></path><path d="M80 50h14" fill="none" stroke="#3A2A21" stroke-width="2.5" stroke-linecap="round"></path><g style="animation:fade 3.2s infinite"><rect x="98" y="28" width="62" height="40" rx="10" fill="#F3EADB" stroke="#3A2A21" stroke-width="2.5"></rect><path d="M108 42h42M108 54h30" stroke="#9B5B30" stroke-width="3" stroke-linecap="round"></path></g></svg></div></div>
 <div class="stats"><div class="stat"><b>AACL</b><span>2025</span></div><div class="stat"><b>$7.5K</b><span>research fellowship</span></div><div class="stat"><b>VLM</b><span>on-device</span></div></div>
+<section id="demo" class="live-demo"><div class="sec"><h2>Try it live</h2></div><p class="lede">You point your camera at something and ask “what does this mean?” Usually the whole picture goes to the cloud, private details and all. ReVision runs a small vision-language model on your device that rewrites the question so it stands on its own, and only that text leaves the phone.</p>
+
+<div class="demo">
+  <section class="panel" aria-labelledby="h-s">
+    <h2 id="h-s">1 · What the camera sees</h2>
+    <div class="chips" id="scenes" role="group" aria-label="Pick a photo"></div>
+    <div id="photo" style="margin-top:1rem;background:#fff;border:1px solid var(--line);border-radius:2px;padding:1rem 1.1rem;font-family:ui-monospace,Menlo,monospace;font-size:.85rem;line-height:1.7"></div>
+    <p class="small" style="margin-top:.8rem">You ask: <b id="ask"></b></p>
+    <button class="btn" id="go" type="button" style="margin-top:.8rem">Rewrite on device</button>
+  </section>
+  <section class="panel" aria-labelledby="h-o">
+    <h2 id="h-o">2 · What leaves your phone</h2>
+    <div id="steps" aria-live="polite"></div>
+  </section>
+</div>
+
+<div class="explain">
+  <div>
+    <h3>How it works</h3>
+    <ol>
+      <li>The small on-device model reads the photo and your question together.</li>
+      <li>It writes one self-contained question with only the details needed to answer it.</li>
+      <li>Names, addresses, account numbers and the image itself stay on the device.</li>
+      <li>Any cloud assistant can answer the rewritten text, no picture needed.</li>
+    </ol>
+  </div>
+  <div>
+    <h3>What to keep in mind</h3>
+    <ul>
+      <li>These scenes and rewrites are illustrative examples in the spirit of our dataset; the browser isn’t running the model.</li>
+      <li>Highlighted lines are what the rewrite kept. Struck-through lines never leave the device.</li>
+      <li>The full dataset, baseline model and results are in our IJCNLP–AACL 2025 paper.</li>
+    </ul>
+    <p style="margin-top:.8rem"><a href="https://arxiv.org/abs/2502.14780" style="color:var(--accent)">Read the paper on arXiv →</a></p>
+  </div>
+</div><script src="/projects/revision/demo/demo.js"></script></section>
 <div class="three">
   <div><h3>Problem</h3><p>Visual assistants usually need to see more of your life than the task requires.</p></div>
   <div><h3>What I did</h3><ul><li>Co-authored a new dataset and VLM baseline</li><li>Rewrote instructions so private details stay private</li><li>Funded by UT&#x27;s Undergraduate Research Fellowship</li></ul></div>
   <div><h3>Why it matters</h3><p>Helpful AI shouldn&#x27;t require giving up your privacy.</p></div>
 </div>
-<div class="btns"><a class="btn p" href="/projects/revision/demo/">Try the live demo ↗</a><a class="btn" href="https://arxiv.org/abs/2502.14780">Read on arXiv ↗</a></div>
+<div class="btns"><a class="btn p" href="https://arxiv.org/abs/2502.14780">Read on arXiv ↗</a></div>
 </main>
 <footer class="big-foot">
   <div class="row2">

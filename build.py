@@ -158,7 +158,7 @@ def br(s):  # escape, then one sentence per line
     return re.sub(r"([.!?]) (?=[A-Z])", r"\1<br>", e(s))
 img = lambda name: "/photo/cafes/" + name.replace(" ", "%20")
 
-def page(title, active, body, desc=None):
+def page(title, active, body, desc=None, head=""):
     on = ' class="on"'
     nav = "".join(f'<a href="{href}"{on if key == active else ""}>{label}</a>'
                   for key, href, label in [("projects", "/projects/", "Projects"), ("about", "/about/", "About"),
@@ -174,6 +174,7 @@ def page(title, active, body, desc=None):
 <link rel="icon" type="image/png" href="/photo/teaicon.png">
 {FONTS}
 <link rel="stylesheet" href="/style.css">
+{head}
 </head>
 <body>
 <div class="wrap">
@@ -204,10 +205,10 @@ def footer():
 
 def project_rows(ps):
     return '<div class="rows">' + "".join(
-        f'<a class="row" href="/projects/{p["slug"]}/" data-tags="{e(" ".join(p["tags"]))}"><span class="n">{i+1:02d}</span>'
+        f'<a class="row" href="/projects/{p["slug"]}/{"#demo" if (ROOT / "projects" / p["slug"] / "demo").exists() else ""}" data-tags="{e(" ".join(p["tags"]))}"><span class="n">{i+1:02d}</span>'
         f'<div class="anim" aria-hidden="true">{ANIMS.get(p["slug"], "")}</div>'
         f'<div class="body"><div class="t">{e(p["title"])}</div><div class="d">{br(p["desc"])}</div></div>'
-        f'<span class="go">{"Try it →" if any("demo" in u for _, u in p["links"]) else "Read →"}</span></a>'
+        f'<span class="go">{"Try it →" if (ROOT / "projects" / p["slug"] / "demo").exists() else "Read →"}</span></a>'
         for i, p in enumerate(ps)) + "</div>"
 
 def writing_cards(ws):
@@ -252,6 +253,22 @@ def filters(opts):
     return '<div class="filters">' + "".join(
         f'<button class="{"on" if i == 0 else ""}" data-f="{e(o)}">{e(o)}</button>' for i, o in enumerate(["All"] + opts)) + "</div>"
 
+def demo_section(slug):
+    """Pull a project's live demo (projects/<slug>/demo/) into its project page, under the numbers."""
+    f = ROOT / "projects" / slug / "demo" / "index.html"
+    if not f.exists():
+        return "", ""
+    t = f.read_text(encoding="utf-8")
+    styles = "".join(re.findall(r"<style>.*?</style>", t.split("</head>")[0], re.S))
+    main = t.split("<main>", 1)[1].split("</main>", 1)[0]
+    main = re.sub(r'<a class="back"[^>]*>.*?</a>', "", main, count=1, flags=re.S)
+    main = re.sub(r'<p class="eyebrow">.*?</p>', "", main, count=1, flags=re.S)
+    main = re.sub(r"<h1>.*?</h1>", "", main, count=1, flags=re.S)
+    head = '<link rel="stylesheet" href="/projects/demo.css">' + styles
+    body = (f'<section id="demo" class="live-demo"><div class="sec"><h2>Try it live</h2></div>{main.strip()}'
+            f'<script src="/projects/{slug}/demo/demo.js"></script></section>')
+    return head, body
+
 def build():
     pages = {}
     faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ)
@@ -293,18 +310,20 @@ def build():
     for p in PROJECTS:
         stats = "".join(f'<div class="stat"><b>{e(b)}</b><span>{e(l)}</span></div>' for b, l in p["stats"])
         did = "".join(f"<li>{e(x)}</li>" for x in p["did"])
-        links = "".join(f'<a class="btn{" p" if i == 0 else ""}" href="{u}">{e(l)} ↗</a>' for i, (l, u) in enumerate(p["links"]))
+        links = "".join(f'<a class="btn{" p" if i == 0 else ""}" href="{u}">{e(l)} ↗</a>' for i, (l, u) in enumerate((l, u) for l, u in p["links"] if "/demo/" not in u))
+        demo_head, demo_body = demo_section(p["slug"])
         pages[f"projects/{p['slug']}/index.html"] = page(p["title"], "projects", f"""
 <a class="back" href="/projects/">← All projects</a>
 <p class="eyebrow">{e(" · ".join(p["tags"]))} · {e(p["year"])}</p><h1>{e(p["title"])}</h1><p class="lede">{br(p["desc"])}</p>
 <div class="proj-anim"><div class="anim" aria-hidden="true">{ANIMS.get(p["slug"], "")}</div></div>
 <div class="stats">{stats}</div>
+{demo_body}
 <div class="three">
   <div><h3>Problem</h3><p>{br(p["problem"])}</p></div>
   <div><h3>What I did</h3><ul>{did}</ul></div>
   <div><h3>Why it matters</h3><p>{br(p["why"])}</p></div>
 </div>
-{f'<div class="btns">{links}</div>' if links else ''}""", p["desc"])
+{f'<div class="btns">{links}</div>' if links else ''}""", p["desc"], head=demo_head)
 
     pages["writing/index.html"] = page("Writing", "writing", f"""
 <p class="eyebrow">Writing</p><h1>Papers &amp; posts</h1><p class="lede">Published research, policy work, and project write-ups.</p>

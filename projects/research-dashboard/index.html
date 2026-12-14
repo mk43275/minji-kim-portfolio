@@ -8,6 +8,7 @@
 <link rel="icon" type="image/png" href="/photo/teaicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Gochi+Hand&display=swap">
 <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/projects/demo.css">
 </head>
 <body>
 <div class="wrap">
@@ -21,12 +22,55 @@
 <p class="eyebrow">Data · AI · 2026</p><h1>Researcher Commercialization Dashboard</h1><p class="lede">Finds Virginia researchers with startup potential.</p>
 <div class="proj-anim"><div class="anim" aria-hidden="true"><svg viewBox="0 0 168 100" role="img" aria-label="Animation: research labs being ranked"><path d="M14 86h140" fill="none" stroke="#3A2A21" stroke-width="2.5" stroke-linecap="round"></path><g fill="#9B5B30"><rect x="24" y="20" width="18" height="64" rx="3" style="animation:grow 3s ease-in-out infinite;transform-origin:bottom"></rect><rect x="54" y="20" width="18" height="64" rx="3" fill="#C9A27E" style="animation:grow 3s ease-in-out .5s infinite;transform-origin:bottom"></rect><rect x="84" y="20" width="18" height="64" rx="3" style="animation:grow 3s ease-in-out 1s infinite;transform-origin:bottom"></rect><rect x="114" y="20" width="18" height="64" rx="3" fill="#C9A27E" style="animation:grow 3s ease-in-out 1.5s infinite;transform-origin:bottom"></rect></g></svg></div></div>
 <div class="stats"><div class="stat"><b>200K+</b><span>publications</span></div><div class="stat"><b>AWS</b><span>vector search</span></div><div class="stat"><b>VA</b><span>statewide</span></div></div>
+<section id="demo" class="live-demo"><div class="sec"><h2>Try it live</h2></div><p class="lede">The real dashboard runs vector search over 200K+ publications and ranks Virginia researchers by commercialization signals. This demo does the same thing, in your browser, on a small made-up set of labs.</p>
+
+<div class="demo">
+  <section class="panel" aria-labelledby="h-q">
+    <h2 id="h-q">Search by technology</h2>
+    <form id="f" class="field" autocomplete="off">
+      <label for="q" class="sr">Topic</label>
+      <input id="q" type="text" placeholder="e.g. battery storage">
+      <button class="btn" type="submit">Search</button>
+    </form>
+    <div class="chips" id="ex"></div>
+    <h2 style="margin-top:1.4rem">Weigh the signals</h2>
+    <div style="display:grid;gap:.8rem">
+      <label class="small">Patents filed<input id="w-pat" type="range" min="0" max="10" value="7" style="width:100%"></label>
+      <label class="small">Industry co-authors<input id="w-ind" type="range" min="0" max="10" value="5" style="width:100%"></label>
+      <label class="small">Startup-type grants (SBIR/STTR)<input id="w-sbir" type="range" min="0" max="10" value="6" style="width:100%"></label>
+      <label class="small">Citations growing fast<input id="w-cit" type="range" min="0" max="10" value="4" style="width:100%"></label>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="h-r">
+    <h2 id="h-r">Top leads</h2>
+    <ol id="res" style="list-style:none" aria-live="polite"></ol>
+  </section>
+</div>
+
+<div class="explain">
+  <div>
+    <h3>How it works</h3>
+    <ol>
+      <li>Every lab’s publications are turned into vectors, so a search finds related work even with different words.</li>
+      <li>Each match is scored on commercialization signals: patents, industry ties, startup-type grants and citation growth.</li>
+      <li>Relevance × signals gives a ranked list of leads for VIPC’s investment and outreach teams.</li>
+    </ol>
+  </div>
+  <div>
+    <h3>What to keep in mind</h3>
+    <ul>
+      <li>Every lab and number here is made up. The real tool runs on AWS over public publication data.</li>
+      <li>The browser uses simple word-overlap similarity in place of the production embeddings.</li>
+      <li>Signals point to people worth a conversation. They don’t measure the quality of anyone’s research.</li>
+    </ul>
+  </div>
+</div><script src="/projects/research-dashboard/demo/demo.js"></script></section>
 <div class="three">
   <div><h3>Problem</h3><p>Great university research rarely reaches the investors who could fund it.</p></div>
   <div><h3>What I did</h3><ul><li>Built vector search over 200K+ publications</li><li>Ranked researchers by commercialization signals</li><li>Shipped it on AWS for VIPC</li></ul></div>
   <div><h3>Why it matters</h3><p>Turns academic output into leads people can act on.</p></div>
 </div>
-<div class="btns"><a class="btn p" href="/projects/research-dashboard/demo/">Try the live demo ↗</a></div>
+
 </main>
 <footer class="big-foot">
   <div class="row2">
