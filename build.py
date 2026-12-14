@@ -8,6 +8,7 @@ To update the site:
 Sentences in descriptions are put on separate lines automatically.
 """
 import html, os, re
+from anims import ANIMS, HERO
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -21,12 +22,21 @@ SITE = {
     "github": "https://github.com/mk43275",
     "cv": "/photo/Minji%20Kim%20CV.pdf",
     "photo": "/photo/Minji%20Headshot.png",
-    "headline": "Scalable <em>Responsible</em> AI and Data Systems",  # HTML allowed
     "eyebrow": "AI · Governance · Data",
-    "side": ["Enterprise AI Consultant at VIPC.", "Brumley Fellow at the Strauss Center.", "MS Business Analytics at UT Austin."],
-    "intro": "I build AI and data systems that work for people, then figure out how to govern them.",
+    "role": "Enterprise AI consultant, VIPC",
+    "affil": "strauss center × ut austin mcCombs",
+    "headline": "Responsible AI, built for people",  # HTML allowed
+    "signature": "minji - 민지",
+    "intro": "I build AI and data systems that work for people, with governance designed in from day one so innovation keeps moving.",
+    "now": "Currently building AI and automation for Virginia's innovation economy, and researching how to govern federated AI that fights money laundering across borders.",
     "about": "I'm an Enterprise AI & Automation Consultant at VIPC, a Brumley Graduate Fellow at the Strauss Center, and an MS Business Analytics student at UT Austin McCombs.",
 }
+
+# "Good to know" questions on the home page (question, answer).
+FAQ = [
+    ("What do you actually work on?", "At VIPC I design and ship AI and automation systems for a lean team with no dedicated IT group, from data pipelines to Airtable agent workflows. The governance questions come from building the thing first."),
+    ("What is the research?", "As a Brumley Fellow at the Strauss Center, I study how federated learning could let banks in different countries train anti-money-laundering models together, and what rules that would need."),
+]
 
 # Projects: first 3 appear on the home page.
 PROJECTS = [
@@ -133,6 +143,7 @@ SKILLS = [
     ("Governance & Security", "Role-based access · Audit logging · Data validation · NIST CSF · FATF guidance"),
 ]
 
+# Cafés: add "beli": "<link to your Beli post>" to any café to show a "See it on Beli" link.
 CAFES = [
     {"name": "Instill Coffee", "loc": "Cedar Park, TX", "stars": 5, "review": "Amazing matcha lattes here and kind workers! Avo toast is great as well!", "images": ["Instill 1.jpg", "Instill 2.jpg"]},
     {"name": "CaPhe.in Coffee", "loc": "Austin, TX", "stars": 4, "review": "Great unique lattes & matchas, but it is so expensive! Worth a try though!", "images": ["Caphein 1.jpg", "Caphein 2.JPG"]},
@@ -150,8 +161,7 @@ img = lambda name: "/photo/cafes/" + name.replace(" ", "%20")
 def page(title, active, body, desc=None):
     on = ' class="on"'
     nav = "".join(f'<a href="{href}"{on if key == active else ""}>{label}</a>'
-                  for key, href, label in [("home", "/", "Home"), ("projects", "/projects/", "Projects"),
-                                           ("writing", "/writing/", "Writing"), ("about", "/about/", "About"),
+                  for key, href, label in [("projects", "/projects/", "Projects"), ("about", "/about/", "About"),
                                            ("cafes", "/cafes/", "Cafés")])
     full = SITE["name"] if title is None else f"{title} · {SITE['name']}"
     return f"""<!DOCTYPE html>
@@ -162,35 +172,54 @@ def page(title, active, body, desc=None):
 <title>{e(full)}</title>
 <meta name="description" content="{e(desc or SITE['intro'])}">
 <link rel="icon" type="image/png" href="/photo/teaicon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
+{FONTS}
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <div class="wrap">
-<nav class="top">
-  <a class="me" href="/"><img src="{SITE['photo']}" alt="">{SITE['name']}</a>
+<nav class="top" aria-label="Main">
+  <a class="me" href="/">{SITE['name']}</a>
   <div class="links">{nav}</div>
 </nav>
 <main>
 {body}
 </main>
-<footer>
-  <span>© 2026 {SITE['name']}</span>
-  <span><a href="mailto:{SITE['email']}">{SITE['email']}</a> · <a href="{SITE['linkedin']}">LinkedIn</a> · <a href="{SITE['github']}">GitHub</a> · <a href="{SITE['cv']}">CV</a></span>
-</footer>
+{footer()}
 </div>
 </body>
 </html>
 """
 
+FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Gochi+Hand&display=swap">')
+
+def footer():
+    return f"""<footer class="big-foot">
+  <div class="row2">
+    <div><p class="talk">Let's talk</p><a class="mail" href="mailto:{SITE['email']}">{SITE['email']}</a></div>
+    <nav aria-label="Elsewhere"><a href="{SITE['linkedin']}">LinkedIn</a><a href="{SITE['github']}">GitHub</a><a href="{SITE['cv']}">CV</a></nav>
+  </div>
+  <p class="c">© 2026 {SITE['name']}</p>
+</footer>"""
+
 def project_rows(ps):
     return '<div class="rows">' + "".join(
         f'<a class="row" href="/projects/{p["slug"]}/" data-tags="{e(" ".join(p["tags"]))}"><span class="n">{i+1:02d}</span>'
-        f'<div><div class="t">{e(p["title"])}</div><div class="d">{br(p["desc"])}</div></div></a>'
+        f'<div class="anim" aria-hidden="true">{ANIMS.get(p["slug"], "")}</div>'
+        f'<div class="body"><div class="t">{e(p["title"])}</div><div class="d">{br(p["desc"])}</div></div>'
+        f'<span class="go">{"Try it →" if any("demo" in u for _, u in p["links"]) else "Read →"}</span></a>'
         for i, p in enumerate(ps)) + "</div>"
 
-def item_list(rows):
-    return '<div class="list">' + "".join(
+def writing_cards(ws):
+    out = []
+    for w in ws:
+        kind = f'{e(w["kind"])} · {"In progress" if w.get("wip") else e(w["date"])}'
+        inner = f'<span class="k">{kind}</span><span class="t">{e(w["title"])}</span><span class="s">{e(w["note"])}</span>'
+        out.append(f'<a class="card" href="{w["url"]}">{inner}</a>' if w.get("url") else f'<div class="card">{inner}</div>')
+    return '<div class="cards">' + "".join(out) + "</div>"
+
+def item_list(rows, plain=False):
+    return f'<div class="list{" plain" if plain else ""}">' + "".join(
         f'<div class="item"><span class="dt">{e(d)}</span><span><span class="it">{e(t)}</span><br><span class="sub">{e(s)}</span></span><span></span></div>'
         for d, t, s in rows) + "</div>"
 
@@ -225,21 +254,41 @@ def filters(opts):
 
 def build():
     pages = {}
-    side = "<br>".join(e(s) for s in SITE["side"])
+    faq = "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ)
     pages["index.html"] = page(None, "home", f"""
-<div class="hero"><div><p class="eyebrow">{e(SITE['eyebrow'])}</p><h1>{SITE['headline']}</h1></div><p class="side">{side}</p></div>
-<div class="sec"><h2>Selected projects</h2><a href="/projects/">See all →</a></div>
+<section class="hero">
+  <div>
+    <p class="eyebrow">{e(SITE['eyebrow'])}</p>
+    <p class="role">{e(SITE['role'])}</p>
+    <p class="aff">{e(SITE['affil'])}</p>
+    <h1>{SITE['headline']}</h1>
+    <p class="sig">{e(SITE['signature'])}</p>
+    <p class="intro">{e(SITE['intro'])}</p>
+  </div>
+  <div>{HERO}</div>
+</section>
+<section class="now"><p>{e(SITE['now'])}</p>
+<div class="btns"><a class="btn p" href="{SITE['cv']}">Download CV</a><a class="btn" href="mailto:{SITE['email']}">Say hello</a></div></section>
+<div class="sec"><h2>Selected projects</h2><a href="/projects/">See all projects</a></div>
+<p class="big">“Technology should be legible to the people it serves.”</p>
 {project_rows(PROJECTS[:3])}
-<div class="sec"><h2>Experience</h2><a href="/about/">Full experience &amp; education →</a></div>
-{item_list(EXPERIENCE[:4])}
-<div class="sec"><h2>Writing</h2><a href="/writing/">See all →</a></div>
-{writing_list(WRITING[:3])}""")
+<section class="band"><div class="split">
+  <div><div class="sec"><h2>Experience</h2></div><p class="big">Where I've been building</p></div>
+  <div>{item_list(EXPERIENCE[:4], plain=True)}<p style="margin-top:1rem"><a class="more" href="/about/">Full experience &amp; education</a></p></div>
+</div></section>
+<div class="sec"><h2>Projects</h2><a href="/writing/">All papers &amp; posts</a></div>
+{writing_cards(WRITING[:3])}
+<div class="sec"><h2>Good to know</h2></div>
+<div class="faq">{faq}</div>""")
 
     pages["projects/index.html"] = page("Projects", "projects", f"""
-<p class="eyebrow">Projects</p><h1>Things I've built</h1>
+<p class="eyebrow">Projects &amp; papers</p><h1>Things I've built</h1>
+<p class="lede">Systems, research and the occasional write-up, across governance, security, machine learning and data. Most projects have a live demo you can try.</p>
 {filters(PROJECT_FILTERS)}
 {project_rows(PROJECTS)}
-{filter_script("tags")}""", "Projects by Minji Kim in AI governance, security, machine learning, and data.")
+{filter_script("tags")}
+<section class="band"><div class="sec"><h2>Papers &amp; posts</h2><a href="/writing/">All writing</a></div>
+{writing_cards(WRITING)}</section>""", "Projects by Minji Kim in AI governance, security, machine learning, and data.")
 
     for p in PROJECTS:
         stats = "".join(f'<div class="stat"><b>{e(b)}</b><span>{e(l)}</span></div>' for b, l in p["stats"])
@@ -248,6 +297,7 @@ def build():
         pages[f"projects/{p['slug']}/index.html"] = page(p["title"], "projects", f"""
 <a class="back" href="/projects/">← All projects</a>
 <p class="eyebrow">{e(" · ".join(p["tags"]))} · {e(p["year"])}</p><h1>{e(p["title"])}</h1><p class="lede">{br(p["desc"])}</p>
+<div class="proj-anim"><div class="anim" aria-hidden="true">{ANIMS.get(p["slug"], "")}</div></div>
 <div class="stats">{stats}</div>
 <div class="three">
   <div><h3>Problem</h3><p>{br(p["problem"])}</p></div>
@@ -265,7 +315,7 @@ def build():
     for post in POSTS:
         body = (ROOT / post["file"]).read_text(encoding="utf-8")
         pages[f"writing/{post['slug']}/index.html"] = page(post["title"], "writing", f"""
-<a class="back" href="/writing/">← All writing</a>
+<a class="back" href="/projects/">← Projects &amp; papers</a>
 <p class="eyebrow">{e(post["eyebrow"])}</p><h1>{e(post["title"])}</h1><p class="lede">{e(post["date"])}</p>
 <article class="post">
 {body}
@@ -275,9 +325,11 @@ def build():
     certs = "".join(f'<div class="box"><div class="k">Certification</div><div class="v">{e(n)}</div><div class="s">{e(i)}</div></div>' for n, i in CERTS)
     skills = "".join(f"<dt>{e(k)}</dt><dd>{e(v)}</dd>" for k, v in SKILLS)
     pages["about/index.html"] = page("About", "about", f"""
-<p class="eyebrow">About</p><h1>Hi, I'm Minji.</h1>
-<p class="lede">{e(SITE['intro'])}<br>{e(SITE['about'])}</p>
-<div class="btns"><a class="btn p" href="{SITE['cv']}">Download CV (PDF)</a><a class="btn" href="mailto:{SITE['email']}">Email me</a></div>
+<div class="about-top"><div>
+<p class="eyebrow">About</p><h1>Hi, I'm Minji</h1>
+<p class="lede">{e(SITE['intro'])} {e(SITE['about'])}</p>
+<div class="btns"><a class="btn p" href="{SITE['cv']}">Download CV</a><a class="btn" href="mailto:{SITE['email']}">Say hello</a></div>
+</div><img src="{SITE['photo']}" alt="Minji Kim"></div>
 <div class="sec"><h2>Experience</h2></div>
 {item_list(EXPERIENCE)}
 <div class="sec"><h2>Education</h2></div>
@@ -293,11 +345,12 @@ def build():
     for c in CAFES:
         stars = "★" * c["stars"] + f'<span class="off">{"★" * (5 - c["stars"])}</span>'
         imgs = "".join(f'<img src="{img(i)}" alt="{e(c["name"])}" loading="lazy">' for i in c["images"])
-        count = f'<div class="count">{len(c["images"])} photos · swipe →</div>' if len(c["images"]) > 1 else ""
-        cards.append(f'<div class="cafe"><div class="img">{imgs}</div><div class="body"><div class="name">{e(c["name"])}</div>'
-                     f'<div class="loc">📍 {e(c["loc"])}</div><div class="stars">{stars}</div><div class="rev">"{e(c["review"])}"</div>{count}</div></div>')
+        count = f'<div class="count">{len(c["images"])} photos, swipe →</div>' if len(c["images"]) > 1 else ""
+        beli = f'<a class="more" href="{c["beli"]}">See it on Beli</a>' if c.get("beli") else ""
+        cards.append(f'<div class="cafe"><div class="img">{imgs}</div><div class="body"><div class="loc">{e(c["loc"])}</div><div class="name">{e(c["name"])}</div>'
+                     f'<div class="stars" aria-label="{c["stars"]} out of 5 stars">{stars}</div><div class="rev">{e(c["review"])}</div>{count}{beli}</div></div>')
     pages["cafes/index.html"] = page("Cafés", "cafes", f"""
-<p class="eyebrow">Off the clock</p><h1>Café guide</h1>
+<p class="eyebrow">Café guide</p><h1>Too much matcha</h1>
 <p class="lede">Where I study, work, and drink too much matcha.<br>Know a spot I should try? <a href="mailto:{SITE['email']}?subject=Caf%C3%A9%20suggestion" style="color:var(--accent)">Email me</a>.</p>
 <div class="cafes" style="margin-top:2.5rem">{''.join(cards)}</div>""", "Minji's café guide.")
 

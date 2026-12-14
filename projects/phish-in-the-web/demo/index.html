@@ -6,15 +6,15 @@
 <title>Live demo: Phish in the Web · Minji Kim</title>
 <meta name="description" content="Paste a link and see, feature by feature, why it looks safe or phishy. Runs in your browser; the link is never visited.">
 <link rel="icon" type="image/png" href="/photo/teaicon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@300;400;700&family=Gochi+Hand&display=swap">
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/projects/demo.css">
 </head>
 <body>
 <div class="wrap">
-<nav class="top">
-  <a class="me" href="/"><img src="/photo/Minji%20Headshot.png" alt="">Minji Kim</a>
-  <div class="links"><a href="/">Home</a><a href="/projects/" class="on">Projects</a><a href="/writing/">Writing</a><a href="/about/">About</a><a href="/cafes/">Cafés</a></div>
+<nav class="top" aria-label="Main">
+  <a class="me" href="/">Minji Kim</a>
+  <div class="links"><a href="/projects/" class="on">Projects</a><a href="/about/">About</a><a href="/cafes/">Cafés</a></div>
 </nav>
 <main>
 <a class="back" href="/projects/phish-in-the-web/">← Phish in the Web</a>
@@ -63,9 +63,12 @@
   </div>
 </div>
 </main>
-<footer>
-  <span>© 2026 Minji Kim</span>
-  <span><a href="mailto:minjik416@gmail.com">minjik416@gmail.com</a> · <a href="https://www.linkedin.com/in/minjikimut">LinkedIn</a> · <a href="https://github.com/mk43275">GitHub</a> · <a href="/photo/Minji%20Kim%20CV.pdf">CV</a></span>
+<footer class="big-foot">
+  <div class="row2">
+    <div><p class="talk">Let's talk</p><a class="mail" href="mailto:minjik416@gmail.com">minjik416@gmail.com</a></div>
+    <nav aria-label="Elsewhere"><a href="https://www.linkedin.com/in/minjikimut">LinkedIn</a><a href="https://github.com/mk43275">GitHub</a><a href="/photo/Minji%20Kim%20CV.pdf">CV</a></nav>
+  </div>
+  <p class="c">© 2026 Minji Kim</p>
 </footer>
 </div>
 <script src="demo.js"></script>
