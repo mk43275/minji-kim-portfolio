@@ -23,7 +23,7 @@
       tr.innerHTML = '<td><b></b></td><td></td><td><div class="bar"><i></i></div></td>';
       tr.querySelector('b').textContent = (i < 3 ? '● ' : '') + d.zip;
       tr.children[1].textContent = d.area;
-      const bar = tr.querySelector('i'); bar.style.width = pct + '%'; if (i >= 3) bar.style.background = '#9DB98C';
+      const bar = tr.querySelector('i'); bar.style.width = pct + '%'; if (i >= 3) bar.style.background = '#c9a27e';
       const pick = () => { picked = d.zip; render(); };
       tr.addEventListener('click', pick);
       tr.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
