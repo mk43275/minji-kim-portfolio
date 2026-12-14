@@ -28,14 +28,14 @@ SITE = {
     "headline": "Responsible AI, built for people",  # HTML allowed
     "signature": "minji - 민지",
     "intro": "I build AI and data systems that work for people, with governance designed in from day one so innovation keeps moving.",
-    "now": "Currently building AI and automation for Virginia's innovation economy, and researching how to govern federated AI that fights money laundering across borders.",
+    "now": "Building AI at VIPC. Researching how to govern cross-border AI that fights money laundering.",
     "about": "I'm an Enterprise AI & Automation Consultant at VIPC, a Brumley Graduate Fellow at the Strauss Center, and an MS Business Analytics student at UT Austin McCombs.",
 }
 
 # "Good to know" questions on the home page (question, answer).
 FAQ = [
-    ("What do you actually work on?", "At VIPC I design and ship AI and automation systems for a lean team with no dedicated IT group, from data pipelines to Airtable agent workflows. The governance questions come from building the thing first."),
-    ("What is the research?", "As a Brumley Fellow at the Strauss Center, I study how federated learning could let banks in different countries train anti-money-laundering models together, and what rules that would need."),
+    ("What do you actually work on?", "I build AI and automation for VIPC, from data pipelines to Airtable agents. Building first is where my governance questions come from."),
+    ("What is the research?", "How banks in different countries could train anti-money-laundering AI together, and the rules that would take."),
 ]
 
 # Projects: first 3 appear on the home page.
@@ -43,44 +43,44 @@ PROJECTS = [
     {"slug": "phish-in-the-web", "title": "Phish in the Web", "year": "2024", "tags": ["Security", "ML"],
      "desc": "Explainable phishing detection for non-experts.",
      "stats": [("98%", "accuracy"), ("50 → 13", "features"), ("10K+", "URLs")],
-     "problem": "Black-box blockers flag real sites, so people stop trusting the warnings.",
+     "problem": "Black-box blockers flag real sites, so people tune out warnings.",
      "did": ["Compared 6+ models on 10K+ labeled URLs", "Cut 50 features to 13 so every flag is explainable", "Built a live URL checker and tested it with real users"],
-     "why": "Fewer false alarms means people keep listening to the real ones.",
+     "why": "Fewer false alarms keep people listening.",
      "links": [("Try the live demo", "/projects/phish-in-the-web/demo/")]},
     {"slug": "federated-aml", "title": "Federated AI for AML", "year": "2026", "tags": ["Governance", "Research"],
      "desc": "Governing cross-border AI that fights money laundering.",
      "stats": [("4+", "jurisdictions"), ("3", "model setups"), ("CRI", "partner")],
-     "problem": "Banks can't share data across borders. Money launderers don't have that problem.",
+     "problem": "Banks can't share data across borders. Launderers can.",
      "did": ["Comparing AML data-sharing rules across 4+ jurisdictions", "Benchmarking local, central, and federated models", "Drafting a governance framework with the Cyber Risk Institute"],
-     "why": "Federated learning keeps data local, but someone still has to be accountable.",
+     "why": "Data stays local, but someone still has to be accountable.",
      "links": [("Watch the live demo", "/projects/federated-aml/demo/")]},
     {"slug": "revision", "title": "ReVision", "year": "2025", "tags": ["Publication", "ML"],
      "desc": "Privacy-preserving visual instructions. Published at IJCNLP–AACL 2025.",
      "stats": [("AACL", "2025"), ("$7.5K", "research fellowship"), ("VLM", "on-device")],
-     "problem": "Visual assistants usually need to see more of your life than the task requires.",
+     "problem": "Visual assistants see more of your life than they need.",
      "did": ["Co-authored a new dataset and VLM baseline", "Rewrote instructions so private details stay private", "Funded by UT's Undergraduate Research Fellowship"],
-     "why": "Helpful AI shouldn't require giving up your privacy.",
+     "why": "Helpful AI shouldn't cost your privacy.",
      "links": [("Try the live demo", "/projects/revision/demo/"), ("Read on arXiv", "https://arxiv.org/abs/2502.14780")]},
     {"slug": "research-dashboard", "title": "Researcher Commercialization Dashboard", "year": "2026", "tags": ["Data", "AI"],
      "desc": "Finds Virginia researchers with startup potential.",
      "stats": [("200K+", "publications"), ("AWS", "vector search"), ("VA", "statewide")],
-     "problem": "Great university research rarely reaches the investors who could fund it.",
+     "problem": "Great research rarely reaches the investors who could fund it.",
      "did": ["Built vector search over 200K+ publications", "Ranked researchers by commercialization signals", "Shipped it on AWS for VIPC"],
-     "why": "Turns academic output into leads people can act on.",
+     "why": "Turns papers into leads people can act on.",
      "links": [("Try the live demo", "/projects/research-dashboard/demo/")]},
     {"slug": "robo-caller", "title": "Less Annoying Robo Caller", "year": "2025", "tags": ["ML"],
      "desc": "Hears frustration in a caller's voice and words.",
      "stats": [("+30%", "vs. one mode"), ("7.4K", "audio clips"), ("Live", "prototype")],
-     "problem": "Automated phone lines can't tell when a caller is about to hang up angry.",
+     "problem": "Phone bots can't tell when a caller is about to hang up angry.",
      "did": ["Fused speech audio with transcribed text", "Trained on 7,400+ labeled clips", "Tested it on live voice input"],
-     "why": "Systems that notice emotion can hand people to a human sooner.",
+     "why": "Noticing frustration gets people to a human sooner.",
      "links": [("Try the live demo", "/projects/robo-caller/demo/")]},
     {"slug": "safer-pittsburgh", "title": "Safer City for Pittsburgh", "year": "2025", "tags": ["Data"],
      "desc": "Mapped property decay hotspots for the city.",
      "stats": [("100K+", "records merged"), ("4K", "properties"), ("CDO", "presented to")],
      "problem": "The city's property data had gaps too big to plan around.",
      "did": ["Merged 100K+ outside records to fill gaps", "Mapped deterioration hotspots in Power BI", "Presented fixes to the Chief Data Officer"],
-     "why": "Better data points inspectors to the blocks that need them.",
+     "why": "Better data sends inspectors where they're needed.",
      "links": [("Try the live demo", "/projects/safer-pittsburgh/demo/")]},
 ]
 PROJECT_FILTERS = ["Governance", "Security", "ML", "Data", "Publication"]
@@ -300,7 +300,7 @@ def build():
 
     pages["projects/index.html"] = page("Projects", "projects", f"""
 <p class="eyebrow">Projects &amp; papers</p><h1>Things I've built</h1>
-<p class="lede">Systems, research and the occasional write-up, across governance, security, machine learning and data. Most projects have a live demo you can try.</p>
+<p class="lede">Governance, security, ML and data. Most have a demo you can try.</p>
 {filters(PROJECT_FILTERS)}
 {project_rows(PROJECTS)}
 {filter_script("tags")}

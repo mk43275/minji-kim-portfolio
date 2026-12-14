@@ -20,7 +20,7 @@
 <a class="back" href="/projects/safer-pittsburgh/">← Safer City for Pittsburgh</a>
 <p class="eyebrow">Live demo · Data</p>
 <h1>Where should inspectors go first?</h1>
-<p class="lede">These are the city’s real condemned and dead-end property records, cleaned and merged with county and city data to fill in missing addresses. Change what matters most and watch the hotspot list re-rank.</p>
+<p class="lede">The city’s real condemned and dead-end property data. Change what matters and the hotspots re-rank.</p>
 
 <div class="demo">
   <section class="panel" aria-labelledby="h-w">
@@ -41,27 +41,18 @@
   <section class="panel" aria-labelledby="h-r">
     <h2 id="h-r">Hotspots by ZIP code</h2>
     <table class="t"><thead><tr><th>ZIP</th><th>Area (roughly)</th><th style="width:40%">Priority</th></tr></thead><tbody id="rank"></tbody></table>
-    <p class="small" style="margin-top:.6rem">Select a row for its breakdown. ZIPs with at least 10 properties shown.</p>
+    <p class="small" style="margin-top:.6rem">Select a row for details. ZIPs with 10+ properties.</p>
   </section>
 </div>
 
 <div class="explain">
   <div>
     <h3>How it works</h3>
-    <ol>
-      <li>Started from the city’s condemned and dead-end properties dataset (WPRDC), removing duplicate parcels.</li>
-      <li>Filled missing addresses by matching parcel IDs to Allegheny County assessments and City-owned property data.</li>
-      <li>Grouped properties by ZIP code and scored each area by the factors you weight.</li>
-    </ol>
+    <ol><li>Removed duplicate parcels from the city’s data.</li><li>Filled missing addresses from county and city records.</li><li>Scored each ZIP code by your weights.</li></ol>
   </div>
   <div>
-    <h3>What to keep in mind</h3>
-    <ul>
-      <li>Counts come from our project’s cleaned 2023 snapshot, not today’s data.</li>
-      <li>About a quarter of addresses had no ZIP code, so they aren’t on this list.</li>
-      <li>Area names are approximate; ZIP codes cross neighborhood lines.</li>
-      <li>No owner names are shown. The goal is to guide inspections, not single people out.</li>
-    </ul>
+    <h3>Keep in mind</h3>
+    <ul><li>Data is a 2023 snapshot.</li><li>About a quarter of addresses had no ZIP code.</li><li>No owner names are shown.</li></ul>
   </div>
 </div>
 </main>

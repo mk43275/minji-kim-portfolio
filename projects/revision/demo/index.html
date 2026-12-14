@@ -20,7 +20,7 @@
 <a class="back" href="/projects/revision/">← ReVision</a>
 <p class="eyebrow">Live demo · Publication · ML</p>
 <h1>Ask about a photo without sending the photo</h1>
-<p class="lede">You point your camera at something and ask “what does this mean?” Usually the whole picture goes to the cloud, private details and all. ReVision runs a small vision-language model on your device that rewrites the question so it stands on its own, and only that text leaves the phone.</p>
+<p class="lede">Ask about a photo without sending the photo. A small on-device model rewrites your question, and only that text leaves the phone.</p>
 
 <div class="demo">
   <section class="panel" aria-labelledby="h-s">
@@ -39,21 +39,12 @@
 <div class="explain">
   <div>
     <h3>How it works</h3>
-    <ol>
-      <li>The small on-device model reads the photo and your question together.</li>
-      <li>It writes one self-contained question with only the details needed to answer it.</li>
-      <li>Names, addresses, account numbers and the image itself stay on the device.</li>
-      <li>Any cloud assistant can answer the rewritten text, no picture needed.</li>
-    </ol>
+    <ol><li>Reads the photo and your question on the device.</li><li>Writes one question with only what’s needed.</li><li>The image and private details stay put.</li></ol>
   </div>
   <div>
-    <h3>What to keep in mind</h3>
-    <ul>
-      <li>These scenes and rewrites are illustrative examples in the spirit of our dataset; the browser isn’t running the model.</li>
-      <li>Highlighted lines are what the rewrite kept. Struck-through lines never leave the device.</li>
-      <li>The full dataset, baseline model and results are in our IJCNLP–AACL 2025 paper.</li>
-    </ul>
-    <p style="margin-top:.8rem"><a href="https://arxiv.org/abs/2502.14780" style="color:var(--accent)">Read the paper on arXiv →</a></p>
+    <h3>Keep in mind</h3>
+    <ul><li>These examples are illustrative; the model isn’t running here.</li></ul>
+    <p style="margin-top:.8rem"><a href="https://arxiv.org/abs/2502.14780" style="color:var(--accent)">Read the paper →</a></p>
   </div>
 </div>
 </main>
