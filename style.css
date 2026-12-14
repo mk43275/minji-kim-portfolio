@@ -12,7 +12,7 @@
   --accent: #9B5B30;
   --deep: #7B4E36;
   --dark: #5A4438;
-  --font: 'Gaegu', ui-sans-serif, system-ui, sans-serif;
+  --font: 'Gaegu', 'Gochi Hand', ui-sans-serif, system-ui, sans-serif;  /* Gaegu has no accented letters (é), so they come from Gochi Hand */
   --display: 'Gochi Hand', 'Gaegu', sans-serif;
 }
 
